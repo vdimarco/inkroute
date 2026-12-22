@@ -2,16 +2,16 @@
 
 Everything below happens inside one crop of 264 voxels a side, from that crop's voxels only.
 
-1. **Sheets.** At every place the direction across the papyrus is found from the grey slopes around it (a structure tensor). Then a smooth function is fitted whose slope follows these directions. Its level surfaces run along the sheets. No sheet is traced and no surface network is used. How much each direction is trusted is weighed against the median of its strength over the crop; empty places count in that median, so at the rim of the scroll, where many places are empty, the test is weaker. That is part of the method as measured, and is left as it is.
+1. **Sheets.** At every place the direction across the papyrus is found from the grey slopes around it (a structure tensor). Then a smooth function is fitted whose slope follows these directions. Its level surfaces run along the sheets. No sheet is traced and no surface network is used. How much each direction is trusted is weighed against the median of its strength over the crop; empty places count in that median, so at the rim of the scroll, where many places are empty, the test is weaker. That is part of the method as measured, and is left as it is. **The middle of a roll is fitted poorly:** on made-up round sheets the fit was poor when the middle of the roll lay in the crop, and good once it lay 150 voxels or more from the middle of the crop. We have not measured this on a scan.
 2. **Flat layers.** Level surfaces 3 units of the fitted function apart (about 3 voxels; the spacing varies) are laid flat on a square of 288 pixels. With each go 10 voxels to both sides, taken along the surface's own normal.
-3. **The written side.** The reader reads only from the written side. Papyrus has fibres around the scroll on that side and along the scroll on the other. For every place the program finds which of the two lies on which face. Where that sign is weak, the sign of the whole crop is taken. No centre of the scroll is needed.
+3. **The written side.** The reader reads only from the written side. Papyrus has fibres around the scroll on that side and along the scroll on the other. For every place the program finds which of the two lies on which face. Where that sign is weak, the sign of the whole crop is taken. No centre of the scroll is needed. **Where the whole crop gives no sign either, one side is taken by default, and the program does not say so.** On made-up sheets lying across the z axis this happened everywhere.
 4. **Reading.** Every second layer with at least 4,000 known places is read by Reader V3, a public network for flattened sheets, at one depth. A layer between takes the mean of the read layers beside it, or 0 if neither was read.
 5. **One sheet, one line of ink.** The same stroke answers on several layers. At every place the layer that answers most within 9 voxels is found, on answers smoothed along the sheet, so that a stroke stays on one face. That layer's answer is kept on it and its nearest neighbours: see "Step 5, the thinning" below.
 6. **Back to 3D.** The answers are put back where the layers came from.
 
 **Blending.** Crops lie on a fixed grid with steps of 88 voxels from the corner of the volume. The result at a voxel is the mean of all crops that hold it, weighted by a triangle in z, y and x. A crop with under 5% known voxels gives no answer and no weight. Nothing else passes from one crop to another. A voxel whose summed weight is under 1/1,024 of a crop centre's weight stays 0.
 
-**The same for every scroll.** No step looks at the scroll's energy or position. The folder's name is read only for the voxel size. The voxel size never changes an answer: it is used to refuse crops over 2.5 mm, to warn outside 7.5 to 10 um, and to label the output.
+**The same for every scroll.** No step looks at the scroll's energy or position. The folder's name is read only for the voxel size. The voxel size never changes an answer: it is used to refuse crops over 2.5 mm, to warn outside 7.5 to 10 um, and to label the output. **What fits:** about 7.5 to 9.47 um a voxel; above that a crop would be over 2.5 mm.
 
 **Repeatable.** Nothing is random. Blending adds whole numbers, so the order of the crops does not matter. On another card or another version of the libraries the last digits can differ.
 
@@ -19,7 +19,7 @@ Everything below happens inside one crop of 264 voxels a side, from that crop's 
 
 ## What we know about it
 
-**These figures are internal.** The labels, the lists of points and the scoring scripts are not in this package, so none of the accuracy figures can be checked from it.
+**These figures are internal.** The labels, the lists of points and the scoring scripts are not in this package, so none of the accuracy figures on this page can be checked from it. Our AUC figures on the front page can be: see "Check our accuracy table" in [README.md](README.md).
 
 Development figures on regions that were open to us; none of them is an independent test. The figures that compare filters are in "Step 5" below.
 
@@ -86,6 +86,8 @@ At +12 voxels off the sheet, on marked ink, the thinning made 75 calls and the f
 | Mean, greatest within ±4 voxels | .8437 | .8524 |
 | Mean, at the face | **.8521** | .8447 |
 | w00, ag896, ag405, greatest within ±4 | .8648, .8613, .8050 | .8708, .8624, .8240 |
+
+The front page and the [test in full](../SPEED.md) give .8400 for the first row, on the same points, and not .8437. The run behind this table took the answer of each crop at the points before blending, and it lacked blocks of the scan at the rims. The newer run took the finished 8-bit volume, with all blocks there. We did not find out which part makes the difference.
 
 **Ink and papyrus by distance from the face,** PHerc0841, each as a share of its own ink peak:
 

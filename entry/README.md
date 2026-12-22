@@ -10,8 +10,10 @@ The program reads an OME-Zarr volume in crops of 264 x 264 x 264 voxels (2.28 mm
 - **Ink against papyrus** was measured on labelled regions of three scrolls: PHerc1447, PHerc0841 and PHerc0306B. At 5% false alarms the package's method finds 43%, 57% and 58% of the marked ink. These are development regions, not an independent test. On PHerc1447 nearly all crops were read with missing parts left black, and it is not shown that the output follows letters there; the PHerc0306B labels were drawn with the same reader's output in view. The percentages need ink labels to set the cutoff; with a cutoff carried over from another scan it finds far less (`METHOD.md`, step 5).
 - **The sheet finder failed on one of two check scrolls,** PHerc0846A. It passed on PHerc0358. The cause of the failure is not known.
 - **A supplied surface still reads better.** On the same marks of PHerc0306B, at the same false alarms, the same reader finds 76 to 79% of the ink on a surface that is given to it.
+- **Only scans of about 7.5 to 9.47 um a voxel fit.** Coarser ones are refused, because a crop would be over 2.5 mm. Finer ones are read with only a warning, although the method was made for 8 to 9 um. All our figures come from scans of 8.64 to 9.366 um.
+- **The middle of a roll is fitted poorly,** by tests on made-up sheets. Where a crop gives no sign of the written side, one side is taken by default without a warning (`METHOD.md`, steps 1 and 3).
 
-These figures are our own. The labels, point lists and scoring scripts are not in this package, so they cannot be checked from it.
+These figures are our own. Their labels, point lists and scoring scripts are not in this package, so they cannot be checked from it. Our AUC figures on the front page can be: see [Check our accuracy table](#check-our-accuracy-table).
 
 ## Install
 
@@ -110,6 +112,20 @@ rclone check "$FROM" "$TO" "${RANGE[@]}"
 - **`rclone check`** compares the copy with the source by size and, where the store gives them, by hash, and names every file that is missing or differs. Run it before the first run: the program cannot tell a block that was lost in copying from one the organisers left out.
 - **What we tested:** rclone 1.75.2 without an account, on two blocks and the three description files of PHerc0813 (4 MB). The copy arrived, the check passed, and with one block taken away the check named it. The size was asked for one layer of blocks. We have not copied a whole range this way.
 
+## Get one small box of a real scan
+
+`get_box.py` copies one box of a scan from the Vesuvius Challenge's open data to your disk, in the form that inkroute reads. It needs only Python 3.12, no account and no card. This box lies on PHerc0841, at the place of our speed test: 512 voxels a side, 64 blocks, **134.2 MB**.
+
+```
+python get_box.py s3://vesuvius-challenge-open-data/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr scans --box 13952 14464 3840 4352 3456 3968
+```
+
+- **This only tells you the size.** Add `--go` to download. At the end it prints the inkroute command for the box, with `--inside`. Here that is 27 crops.
+- **Empty or lost?** Scans leave out empty blocks. Only the answer "not found" counts as empty; any other fault stops the program with a message. Every block is checked by size and MD5.
+- **After a stop, run the same command again.** Good blocks are kept. inkroute cannot open the copy until the box is complete. Finish one box before you add another to the same folder: if the first was cut off and the second is complete, inkroute opens the copy and reads the missing part as empty.
+- **Your own box:** at least 351 voxels a side, or no crop may fit inside. With `--around` it also fetches what a run without `--inside` reads. Outside the box the copy is empty.
+- **Checked:** all 64 blocks equal the copy we used for the speed test, byte for byte. We ran the printed command once, with one stream: 27 crops read, 26 seconds from start to exit on an RTX 4090. The labels here are used ones, and our scores are weakest at this place. The scans have their own terms.
+
 ## Run
 
 **One of the judged regions, on a local copy of its volume.** The highest third of each volume starts at slice floor(2 x Z / 3), where Z is the number of slices; the upper end, Z, is not included. `scans` and `out` stand for your own folders:
@@ -177,7 +193,7 @@ It finishes whatever is left, on one card, and ends with `DONE`. Without that la
 
 | | |
 |---|---|
-| **Stop and go on** | Ctrl-C lets the crop at hand finish (parts in the background: see "To stop the parts"). Run the same command again to go on. Up to three layers of one tower are read again. In our tests the result was the same, byte for byte, as without a stop, on the same card with enough free memory. The two tests on real scans were made with an earlier version that had another filter in step 5: 880 crops, all read, and 10,360 crops visited, 2,375 of them read. The present version was stopped and restarted on made-up volumes only, with a stand-in for the network |
+| **Stop and go on** | Ctrl-C lets the crop at hand finish (parts in the background: see "To stop the parts"). Run the same command again to go on. Up to three layers of one tower are read again. In our tests the result was the same, byte for byte, as without a stop, on the same card with enough free memory. The two tests on real scans were made with an earlier version that had another filter in step 5: 880 crops, all read, and 10,360 crops visited, 2,375 of them read. The second used a partial copy (336 of the 5,148 blocks of its box) and tests stopping and going on, not reading. The present version was stopped and restarted on made-up volumes only, with a stand-in for the network |
 | **A restart does not check finished output** | It goes on from the progress marks and does not read again what is already written. If output files were copied, moved or damaged, compare them first with a list of their sizes and hashes, or begin again in a new folder: a damaged copy can otherwise end with `DONE` and wrong blocks |
 | **A crop that fails** | The program notes the tower and the crop, goes on with the next tower, and at the end lists the towers that did not finish and ends with code 4. Every finished layer is kept; run the same command again to try those towers again. After "out of memory", run again with `--streams 1`. A block missing under `--missing error`: complete the copy, then run the same command again; nothing was taken as empty. Any other crop that fails every time: report the crop and the message to the contact under "How to cite" |
 | **The output cannot be written** | A full or failing disk while the towers run stops the run at once with code 5 and names the file; no crop is at fault. Free space, then run the same command again. A write error at the start (`run.json`) or in the last `DONE` line ends with code 1 and a traceback instead |
@@ -186,6 +202,18 @@ It finishes whatever is left, on one card, and ends with `DONE`. Without that la
 | **A local folder only** | The program reads a volume in a local folder. A network address is refused; copy the volume first, see "Get a scan" |
 | **Wrong folder** | an output folder begun with another volume path, range, setting, weights, program or `--missing` choice is not touched |
 | **Exit codes** | 0 done; 1 refused or could not start, see the message; 2 a wrong option; 3 stopped by Ctrl-C or TERM; 4 towers left unfinished by a crop; 5 the output cannot be written |
+
+## If it stops
+
+Some mistakes end with a Python traceback. The last line tells which one it is:
+
+| Last line | What it means | What to do |
+|---|---|---|
+| `RuntimeError: No CUDA GPUs are available` | The program sees no NVIDIA card | Check `nvidia-smi`. Without a card, add `--device cpu`. That is very slow, so use it for the made-up volume only |
+| `FileNotFoundError: ... 'reader-v3.pth'` | The weights are not there | Fetch them: step 3 of "Install". Or correct the path after `--weights` |
+| `FileNotFoundError: SCAN.zarr/0 does not exist` | The path of the scan is wrong, or the folder holds no level 0 | Correct the path. It must be the folder that holds the folder `0` |
+| `ValueError: invalid literal for int() ...`, after `--part` | The part is written wrongly | Write it with a slash: `--part 1/4` |
+| `STOP: INK.zarr was begun with another volume. Choose a new folder.` | It may be the same scan with its path spelled in another way | Give the path exactly as the first time. It stands in `INK.zarr/run.json`, under `run`, `volume`. If it is another scan, take a new output folder |
 
 ## Output
 
@@ -217,6 +245,32 @@ For display only, not part of the method. The entry's output is the volume as wr
 - **Scores next to missing or empty input.** Where part of a crop is missing or empty, the sheets are continued smoothly into it, so the output can hold scores there, beside the papyrus. Look only at the written face of the sheets.
 - **What 0 means:** not read (under 5% of the crop known, masked, or outside the range); or set aside because a stronger layer lies within 9 voxels (`METHOD.md`, step 5); or too little crop weight at the voxel, near the rim of a range read with `--inside`; or rounded down; or a tower not finished. **Bare papyrus that was read often scores well above 0:** the reader itself gives blank papyrus about .28 to .41, before the filter. The short note inside the output's own description says "no ink or not read"; this list is the exact one.
 
+## Look at the ink on a segment
+
+`look.py` puts the scores on a surface you already have, in the tifxyz format (a folder with `x.tif`, `y.tif`, `z.tif` and `meta.json`), and writes a flat TIFF, one pixel for one voxel. It needs no card. The package does not fetch segments. Try it on the made-up volume, which has no ink in it, after the two commands under "Try it first":
+
+```
+python example_segment.py example.tifxyz
+python look.py example-ink.zarr example.tifxyz example-look.tif --scan example-8.640um.zarr
+```
+
+- **Grey is the score,** the mean over 3 voxels to each side. Black: no surface. **Blue: not read,** for certain. **Brown: the whole block has no score,** most likely not read; the files do not say.
+- **Dark is not proof of "no ink".** Inside a block with scores, a 0 can mean no ink, set aside by the filter, or not read. The volume stores all three as 0, and nothing in it tells them apart. The line that begins `SURFACE:` says how much of the surface had scores and how much was 0.
+- **Options:** `--voxels N` to each side, `--largest` instead of the mean, `--crop ROW0 ROW1 COL0 COL1`, `--both` for one picture of each side of the surface, `--scan` for the scan along the same surface. The program cannot tell which side is the written one.
+- **The segment must belong to the same scan.** For another level the size comes from `run.json`, or from `--factor`; for a volume cut out of a larger scan give `--origin Z Y X`. A `mask.tif` in the segment is not used.
+- **Check:** at the 60,213 labelled points of PHerc0841 its sampling gives the same AUC as our scorer: .8690, .8540 and .8373 on the three sheets. These are development labels, on one scroll.
+
+## Check our accuracy table
+
+`score_points.py` prints our AUC figures of the front page from your own runs. It needs no card, but it needs `look.py` beside it.
+
+1. **The points.** They come from the public benchmark in [vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d) (MIT, commit 770107e). There, `python benchmark.py points benchmark` makes `points.npz` and `boxes.json` from the public meshes and ink labels of PHerc0841. We do not ship them: the labels keep their own terms.
+2. **The ink.** Run inkroute once for each of the six boxes in `boxes.json` (`lo_zyx` and `hi_zyx` give `--z0 --y0 --x0` and `--z1 --y1 --x1`), on a local copy of `20250821151531-9.366um-1.2m-113keV-masked.zarr`. Do not use `--inside`: our runs also read the scan around each box. `get_box.py` with `--around` copies what one box needs (`--box` takes Z0 Z1 Y0 Y1 X0 X1) and prints the right command.
+3. **The table.** `python score_points.py benchmark/points.npz INK1.zarr INK2.zarr INK3.zarr INK4.zarr INK5.zarr INK6.zarr`
+
+- **On our stored runs it prints** .8690, .8540 and .8373 for the three sheets and .8534 for their mean, as on the front page.
+- **Fewer volumes work too.** You then get a figure for each tile and no mean. Points that were not read are left out, and it says how many. A block that is not stored counts as "no ink": the files cannot tell an empty block from a lost one.
+
 ## What it needs
 
 | | |
@@ -241,4 +295,4 @@ Questions and reports: the issue page of this repository.
 
 ## Tests
 
-`python -m unittest discover -s tests` needs no card, no weights and no scan. It takes about ten minutes on four cores and writes up to about 1 GB of temporary files; set `TMPDIR` if `/tmp` is small. The tests use a stand-in for the network, so they do not check how well it reads.
+`python -m unittest discover -s tests` needs no card, no weights and no scan. It takes about ten minutes on four cores and writes up to about 1 GB of temporary files; set `TMPDIR` if `/tmp` is small. The tests use a stand-in for the network, so they do not check how well it reads. They do not cover `look.py`, `get_box.py` and `score_points.py`; the tests of those three are not in this package. The container does not hold these three programs either: run them in the environment made with pip.

@@ -30,7 +30,7 @@ The rules are those of the [prize page](https://scrollprize.org/prizes#3d-ink-de
 |---|---|---|
 | Code | met | this folder, with a container recipe: a fixed base image and 37 packages fixed by hash |
 | Model weights | OPEN | Reader V3's weights are public. `weights.json` gives the address, revision, size and SHA-256, and the program checks the hash. The page does not say whether a fixed link to someone else's public weights is enough |
-| A script for a whole volume or a range of slices | met on test ranges | `python -m inkroute`, with `--z0` and `--z1` for a range. On a box of 24 crops of PHerc0813 the written volume equals the method we measured at all 150,994,944 voxels, of which 87,228,416 lie inside the crops, and the container wrote the same 128 blocks. An earlier version with another filter was stopped and started again on two real ranges and wrote the same bytes as without a stop: 880 crops of PHerc0139, all read, and 10,360 crops visited on PHerc0211, 2,375 of them read |
+| A script for a whole volume or a range of slices | met on test ranges | `python -m inkroute`, with `--z0` and `--z1` for a range. On a box of 24 crops of PHerc0813 the written volume equals the method we measured at all 150,994,944 voxels, of which 87,228,416 lie inside the crops, and the container wrote the same 128 blocks. An earlier version with another filter was stopped and started again on two real ranges and wrote the same bytes as without a stop: 880 crops of PHerc0139, all read, and 10,360 crops visited on PHerc0211, 2,375 of them read. The second used a partial copy (336 of the 5,148 blocks of its box) and tests stopping and going on, not reading |
 | Instructions | met | [README.md](README.md) |
 | A short write-up of the method | met | [METHOD.md](METHOD.md) |
 
@@ -46,7 +46,7 @@ The rules are those of the [prize page](https://scrollprize.org/prizes#3d-ink-de
 ## Not shown yet
 
 - **Ten letters in a row, anywhere.** No region has reached the bar.
-- **A run over a whole judged third.** The largest run visited 10,360 crops and read 2,375 of them, with an earlier version. By calculation, at the middle papyrus share of seven scrolls that we measured, four of them among the 13, all 13 regions take three to five weeks on one card. The true share is not known.
+- **A run over a whole judged third.** The largest run on a complete copy of its box had 880 crops, all read, with an earlier version. A run of 10,360 crops, 2,375 of them read, used a partial copy (336 of the 5,148 blocks of its box) and tests stopping and going on, not reading. By calculation, at the middle papyrus share of seven scrolls that we measured, four of them among the 13, all 13 regions take three to five weeks on one card. The true share is not known.
 - **Ink on a fresh scroll.** The last check, on PHerc0358 and PHerc0846A, had no labels and so measured no ink. PHerc0846A failed on the shape of the sheets.
 - **A scan of another resolution.** The organisers may also judge unreleased data and do not state its voxel size. The program refuses voxels over about 9.47 um, because its crop would then be larger than 2.5 mm.
 - **Another card or another machine.** How much the answers can move there: "Near ties" in [METHOD.md](METHOD.md).
