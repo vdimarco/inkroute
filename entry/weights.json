@@ -1,0 +1,9 @@
+{
+ "name": "reader-v3",
+ "file": "reader-v3.pth",
+ "url": "https://huggingface.co/domenicor046/reader-v3/resolve/aee1d64bced4eb35546348f3d276b9e2a0b99c46/reader-v3.pth",
+ "revision": "aee1d64bced4eb35546348f3d276b9e2a0b99c46",
+ "bytes": 138379659,
+ "sha256": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a",
+ "licence": "MIT"
+}

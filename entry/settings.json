@@ -1,0 +1,15 @@
+{
+ "edge": 264,
+ "grids": [
+  {"origin": [0, 0, 0], "step": [88, 88, 88]}
+ ],
+ "least_known": 0.05,
+ "window": 40,
+ "limit": 0.1,
+ "gap": 3.0,
+ "tile": 288,
+ "depths": [2],
+ "every": 2,
+ "thin": "wide",
+ "mean": false
+}
