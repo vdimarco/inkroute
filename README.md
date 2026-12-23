@@ -32,7 +32,7 @@ python example.py example-8.640um.zarr          # a made-up volume, without ink
 python -m inkroute example-8.640um.zarr example-ink.zarr --weights reader-v3.pth   # checks the weights first
 ```
 
-**A box of a public scan:** [read_box.py](entry/README.md#from-a-web-address-in-one-command) takes the scan's web address, copies the box, reads it, and marks what was read. **Your own scan:**
+**A box of a public scan:** [read_box.py](entry/README.md#from-a-web-address-in-one-command) copies it from the web, reads it and marks what was read. **Your own scan:**
 
 ```
 python -m inkroute SCAN.zarr INK.zarr --weights reader-v3.pth --z0 Z0 --z1 Z1 --streams 3
@@ -41,15 +41,15 @@ python places.py INK.zarr PLACES.csv --read READ.zarr
 python look.py INK.zarr SEGMENT.tifxyz OUT.tif
 ```
 
-`places.py` [lists where the strongest scores lie](entry/README.md#where-to-look-first). It is no proof of ink; how often it is right on a scroll is not tested.
+`places.py` [ranks places by strong scores](entry/README.md#where-to-look-first). It is no proof of ink; in one test, on one scroll, its first places were not shown to hold more marked ink than chance.
 
-The scan must be an OME-Zarr volume of 8 bits in a local folder, with voxels of about 7.5 to 9.47 um. More: [instructions](entry/README.md), [if it stops](entry/README.md#if-it-stops), [method](entry/METHOD.md), [check our AUC](entry/README.md#check-our-accuracy-table).
+The scan must be an 8-bit OME-Zarr volume in a local folder, with voxels of about 7.5 to 9.47 um. More: [instructions](entry/README.md), [if it stops](entry/README.md#if-it-stops), [method](entry/METHOD.md), [check our AUC](entry/README.md#check-our-accuracy-table).
 
 ## What it offers
 
 - **The written side, chosen from the fibres in one crop.** On four scrolls it faces the organisers' published scroll centre at 96.4% to 99.5% of the points. This is agreement and no proof, at 113 keV only, in places that are easier than most; one of the four helped to choose the rule. On PHerc0846B it agrees with a mesh on only 21%; which is right is not settled. Both other programs use the fibres too; vesuvius-ink3d keeps both sides where the sign is weak.
-- **Stop and go on.** On the same card the result had the same bytes, on 880 crops of a real scan with an earlier filter. This version was tested on made-up volumes only.
-- **One output volume in the shape of the scan,** also when several cards share the job (tested on one card).
+- **Stop and go on.** On the same card the result had the same bytes on 880 crops of a real scan with an earlier filter. This version was tested on made-up volumes only.
+- **One output volume in the shape of the scan,** also from several cards (tested on one card).
 
 ## Limits
 

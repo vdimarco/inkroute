@@ -128,7 +128,7 @@ python read_box.py s3://vesuvius-challenge-open-data/PHerc0841/volumes/202508211
 - **Only the copy:** `get_box.py` takes the same address, folder and box, without `--weights`. It needs only Python 3.12, no account and no card, and prints the inkroute command for the box.
 - **Empty or lost?** Scans leave out empty blocks. Only the answer "not found" counts as empty; any other fault stops the program with a message. Every block is checked by size and MD5. Good blocks are kept after a stop, and inkroute cannot open the copy until the box is complete.
 - **Finish one box before you add another to the same folder:** if the first was cut off and the second is complete, inkroute opens the copy and reads the missing part as empty. Outside the box the copy is empty.
-- **Checked:** all 64 blocks equal the copy we used for the speed test, byte for byte. inkroute then read the 27 crops in 26 seconds from start to exit, once, with one stream on an RTX 4090. These were single steps; `read_box.py` as a whole was tested against a made-up server only, with a stand-in for the network. The labels here are used ones, and our scores are weakest at this place. The scans have their own terms.
+- **Checked:** all 64 blocks equal the copy we used for the speed test, byte for byte. inkroute then read the 27 crops in 26 seconds from start to exit, once, with one stream on an RTX 4090. These were single steps. The whole command above, with `--go`, has run once on the real scan: 64 seconds from start to exit with the download, all 27 crops read. Stopping and going on was tested against a made-up server only. The labels here are used ones, and our scores are weakest at this place. The scans have their own terms.
 
 ## Run
 
@@ -253,7 +253,7 @@ It does not say where the written side was taken by default, and a crop in which
 
 ## Where to look first
 
-`places.py` lists the places with the most strong scores, to choose what to look at or trace first.
+`places.py` lists the places with the most strong scores. **In our one test its first places are not shown to hold more marked ink than chance.**
 
 ```
 python places.py INK.zarr PLACES.csv --read READ.zarr
@@ -262,7 +262,8 @@ python places.py INK.zarr PLACES.csv --read READ.zarr
 - **Strong** means among the highest 1% of this run's scores above 0. A place is a cube of 176 voxels; none overlap.
 - **Each row:** a voxel to go to (`z`, `y`, `x`, at the level that was read), the cube, its strong scores, and `times_usual`: the strong part of its scores against that of the whole run.
 - **It is no proof of ink.** A list always comes out. In a run of the made-up volume, which has no ink, `times_usual` of the first place was 3.58. The lists of two scans cannot be compared.
-- **Not tested on a scroll:** how often its first places hold ink, and whether it saves tracing time.
+- **Tested once, on PHerc0841 alone,** with labels we had already used: on this scroll its first places are not shown to hold more marked ink than chance. Of the first 20 places, 14 had enough labels to count. Of their labelled points, .322 were marked as ink, against .263 for places drawn by chance; about one draw in five did as well. The rule was written beforehand, and a second program, written separately, gives the same verdict. In each place the labels lie on one sheet, while a place can hold several, so ink on another sheet would not count.
+- **Not tested:** whether it saves tracing time.
 - **Without `--read`,** scores beside missing parts of the scan count too.
 
 ## Look at the ink on a segment
@@ -301,7 +302,7 @@ python look.py example-ink.zarr example.tifxyz example-look.tif --scan example-8
 | Time for a crop | 0.89 to 1.22 seconds with `--streams 3`, in six runs of 24 crops. An earlier version with another filter took 0.70 seconds in one longer run of 880 crops. A crop without papyrus takes about 6 milliseconds. Loading the network is not counted |
 | Time for the largest prize region | **54 to 161 hours on one card, 17 to 46 on four** [calculated]. **No whole third has been run.** The region is the highest third of the largest prize volume, 24,298 x 9,867 x 9,867 voxels: 1,390,895 crops, counting crops at the rim of a tower for both towers. How many of them hold papyrus is not known. The low end takes 19% of the grid's crops as read, at 0.70 seconds each, the speed of the earlier version; the high end 33%, at 1.22 seconds, the slowest of the six runs of this one. These are the lowest and highest shares of seven other scrolls. On four cards the low end, 17 hours, comes from a scroll with a 23% share, whose work divides more evenly. With the middle share, 23%, it is 65 hours at 0.70 seconds and 113 at 1.22. `--part` does not share the work evenly: by calculation, the slowest of four parts would take 1.07 to 1.40 times the mean |
 | Time for all 13 prize regions | **three to five weeks on one card** [calculated]: about 7.7 times as many crops as the largest one, at the middle share, 500 hours at 0.70 seconds a crop and 860 at 1.22. Four cards: one to one and a half weeks, as the parts are uneven |
-| A faster setting, not checked | the "twin" grid: two grids of steps of 176, the second moved by 88 on all three axes, about a quarter of the crops. In `settings.json`: `"grids": [{"origin": [0, 0, 0], "step": [176, 176, 176]}, {"origin": [88, 88, 88], "step": [176, 176, 176]}]`. Measured once, with the same thinning: AUC .837 on PHerc0841, against .844 for the full grid; by the rule written beforehand that was not enough to replace it. **Not run with this package** |
+| A coarser grid, tested and not offered | the "twin" grid: two grids of steps of 176, the second moved by 88 on all three axes. In `settings.json`: `"grids": [{"origin": [0, 0, 0], "step": [176, 176, 176]}, {"origin": [88, 88, 88], "step": [176, 176, 176]}]`. **It failed our accuracy rule, written beforehand:** on PHerc0841, with labels we had already used, its mean AUC is .8431 against .8534 for the full grid, and .8434 was needed. On sheet ag405 it is .8156 against .8373, and .8173 was needed; it is lower on w00 too and higher on ag896. An earlier version of the program had missed a stricter rule with it, and we set this looser one after we knew that |
 
 ## Licence
 

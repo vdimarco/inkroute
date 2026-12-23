@@ -64,6 +64,16 @@ The same, pair by pair, with every ratio rounded up. All of these runs read the 
 
 **The speed depends on the processor.** In the second set our own whole runs spread from 610 to 997 seconds. The logs point to the processor: the slow pair had only slow cores, the other two had three fast ones among their eight. Slow cores cost our program about 62% more time and theirs about 5%. So expect about .3 with fast cores and just under .5 on slow cores only, with one stream on this card, and on ag896 our AUC is .0175 lower. This is the best explanation in the logs and no experiment. Our queue chose the cores; both programs of a pair had the same ones.
 
+**With three streams.** The runs above used one stream. On 22 December 2026 we timed `--streams 3` against theirs on the same box, in three rounds, on slow processor cores only, and on ag896 our AUC is .0175 lower. Ratios are rounded up:
+
+| Round | Steady rate, ours over theirs | Whole run, ours | Whole run, theirs |
+|---|---:|---:|---:|
+| 1 (repeat) | .38 | 746 s | 1,640 s |
+| 2 (repeat) | .32 | 672 s | 1,728 s |
+| 3 (repeat) | .33 | 693 s | 1,714 s |
+
+All three first tries were void, because our queue had paused them for heat. The first two, unlike the rounds in the table, also had one fast core among their eight. The first tries took 733, 743 and 638 seconds with ours and 1,698, 1,672 and 1,549 with theirs, and on ag896 our AUC is .0175 lower. There was no run with one stream beside these, so they do not show that three streams are faster than one. The output was the same, byte for byte, as with one stream. Our watcher of the card is known to miss short visits of other programs; it wrote down one in round 2 and one in round 3. These runs are not in the folder `speed-test` and change no verdict above.
+
 **By whole runs** instead of the steady rate, ours over theirs is .37 (median of pairs) and .36 (ratio of medians) in the second set, and .53 and .58 in the first. On slow cores only, the second set gave .58 (its pair 1), and on ag896 our AUC is .0175 lower. Under our older rule, which also asked for at most one half by whole runs, the second set would have passed and the first would have failed.
 
 **No pictures here.** We made side-by-side pictures of the scan, our output and theirs on all three sheets. They show ink of PHerc0841, so we publish them only if the Vesuvius Challenge team agrees. We can send them to the team.
@@ -78,7 +88,7 @@ We changed the rules twice, and both changes made the test easier to pass. **Fir
 
 In the folder [speed-test](speed-test):
 
-- **`runs.tsv`:** all 29 timed runs, also the void ones, the warm-up and the other boxes. One run that we stopped after about two minutes is not in it (see "Order" below).
+- **`runs.tsv`:** all 29 runs timed before 16:00 on 22 December 2026, also the void ones, the warm-up and the other boxes. One run that we stopped after about two minutes is not in it (see "Order" below).
 - **`logs.txt`:** what both programs printed in these runs, theirs with its settings. Only folder names are replaced. The card's readings every 2 seconds are not here.
 - **`times.py`** works out the ratios of this page from `runs.tsv`: `python times.py`.
 - **`pair.sh`** runs one pair of your own with the same two command lines. It is not the script we ran: what only served our computer is left out, and it was tried with stand-ins for both programs only.
@@ -123,7 +133,7 @@ In the folder [speed-test](speed-test):
 | **Order** | The second set ran before the last of the other boxes, by our own choice while the test was going on. For this we stopped one run of our own program on the last box after about two minutes, set its output aside and ran it again from the start. The repeat of pair 1 of the first set came after the second set and its repeat. The rule did not change with the order |
 | **A paused service** | A local language-model server caused two of the four visits in pair 1 of the second set. When we paused the service that called it, that pair had three short visits and a fourth would have made it void. A fourth came all the same, from another program |
 | **All six boxes, one run each** | 5,317 seconds with ours and 10,245 with theirs. The first box counts with the void pair 1 of the first set, and a game ran during that pair and some of the other runs, so we draw nothing from these times. All runs here had slow processor cores only. At the steady rate four of the five other boxes gave .44 to .47, and **one, on ag896, gave .54, above our limit of one half;** a game ran beside 67% of our run there and none of theirs. The accuracy table uses the outputs of these runs and not their times |
-| **Streams** | One, our default. **Our commands for real scans use three, and that was timed only once:** 671 seconds on the same small box, on slow cores only, where one stream took 997 and 1,009 (the second in the void pair 1 of the first set). That is no faster than our quicker runs with one stream and some fast cores (610, 615 and 639 seconds). It held about 17,000 MiB of the card. **Which to use:** `--streams 3` on a card with 24 GB, `--streams 1` where card memory is short. The output was the same bytes in all our tests |
+| **Streams** | One, our default. **Our commands for real scans use three.** Beside these two sets that was timed once (later runs: "With three streams" [above](#evidence)): 671 seconds on the same small box, on slow cores only, where one stream took 997 and 1,009 (the second in the void pair 1 of the first set). That is no faster than our quicker runs with one stream and some fast cores (610, 615 and 639 seconds). It held about 17,000 MiB of the card. **Which to use:** `--streams 3` on a card with 24 GB, `--streams 1` where card memory is short. The output was the same bytes in all our tests |
 | **Card memory** | 6,415 MiB with ours and 15,377 with theirs: the highest sample of the whole card less the level before the run, over the second set. **This does not show that theirs needs more.** Another program came onto the card during each of their three runs and during none of ours, and their highest samples in pairs 1 and 3, the 15,377 among them, fell within such a visit. In the repeat of pair 1 of the first set, where the watcher saw no visit, it was 6,031 with ours and 12,528 with theirs. In the first set, before any repeat, the highest single samples of ours were 17,474, 17,188 and 16,493. Each was one sample of a card log that takes one every 2 seconds, and they look like short visits of other programs. With three streams ours stayed near 17,000 for almost the whole run, 17,050 at most; that is more than theirs took in the run without a visit |
 | **Recount** | A second program of ours, written separately and sharing no code with the first, gave the same verdict, the same void pairs, the same run times and the same steady rates, but by its own strict limit it still counts as failed, because the figures of the row "greatest within 4 voxels", which decides nothing, differ by less than .000001 |
 
@@ -151,7 +161,7 @@ In the folder [speed-test](speed-test):
 | 13:47:32 | 10 s | another project on this machine | second set, pair 3 |
 | 14:48:38 | 15 s | another project on this machine | second set, pair 1 (repeat) |
 
-The last timed run ended at 15:57:33. The watcher saw seven more programs between then and about 16:08, when it stopped. None of them touched a timed run.
+The last run in `runs.tsv` ended at 15:57:33. The watcher saw seven more programs between then and about 16:08, when it stopped. None of them touched one of these runs.
 
 ## What changed on this page
 
@@ -166,3 +176,5 @@ No speed or accuracy figure of ours was changed, and none was measured again.
 **Later:** the figures of vesuvius-ink3d with other settings, the heading "How the test rules changed" with its first paragraph (both changes stood on the front page before), the folder `speed-test`, and the last sentence of "What theirs has and ours has not". No sentence was taken out, and again nothing was measured.
 
 **Later still:** the links at the top, the box size, words on HerculeX. Two repetitions left the details: the whole runs of the first set, and how the rule for void pairs was loosened. Both stand under "Evidence".
+
+**On 22 December 2026, late:** the paragraph "With three streams" and its table, from new runs; the rows "Streams" and `runs.tsv` and the sentence on the last run were fitted to it. No older figure was changed.
