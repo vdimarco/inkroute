@@ -26,10 +26,10 @@ Development figures on regions that were open to us; none of them is an independ
 **The written side.**
 - It agrees with the reference side on 96% of the area, the mean over the five scrolls the rule was chosen on; 91% on the worst. The reference is not proven everywhere: on PHerc0139 the side is known by convention, not shown by ink. PHerc0846B is not among the five; see the next point.
 - **PHerc0846B, shown apart:** the side from the fibres agrees with the side of a mesh there on only 21% of the area. Which side is true there is not settled, so it is not counted either way. We took this scroll out after we had seen the rule fail there; the doubt about its true side is older.
-- **Against the organisers' published centres,** on scrolls the rule had not seen: PHerc0125 99.5%, PHerc0813 98.3%. On PHerc0358, in the last check (below): **96.4%.** All at 113 keV.
+- **Against the organisers' published centres,** on scrolls that the present rule had not seen: PHerc0125 99.5%, PHerc0813 98.3%. On PHerc0358, in the last check (below): **96.4%.** All at 113 keV. An earlier fibre rule had been tuned on PHerc0125 and tried on PHerc0358; it failed and was dropped the day before the present rule was made, and we knew that when we made it.
 - **At 116 keV the rule rests on two development scrolls, PHerc0306B and PHerc1447.** Four of the 13 judged volumes are 116 keV scans. No fresh 116 keV scroll with a known side was left to test it.
 
-**The last check, PHerc0358 and PHerc0846A,** spent on 20 December 2026 with the same thinning as the package. Their blocks: PHerc0358 z 3,840 to 4,352, PHerc0846A z 6,912 to 7,424 (full boxes in [TRAINING_DATA.md](TRAINING_DATA.md), section 3). Neither has ink labels.
+**The last check, PHerc0358 and PHerc0846A,** spent on 20 December 2026 with the same thinning as the package. Their blocks: PHerc0358 z 3,840 to 4,352, PHerc0846A z 6,912 to 7,424 (full boxes in [TRAINING_DATA.md](TRAINING_DATA.md), section 3). Neither block has ink labels.
 - **PHerc0358 passed:** the sheet shape (+34 points over flat, +15 needed) and the written side (96.4%, 90% needed).
 - **PHerc0846A failed on the shape of the sheets:** +6 points, +15 needed. The cause is not known and was not looked into on that block.
 - **The ink was rendered there and looked at,** as pictures of the face. No labels exist, and no verdict was given. Nothing in them was written down as letters.
@@ -112,4 +112,4 @@ On a PHerc0813 development box, from a clean copy, all 24 crops equal the refere
 
 ## What is ours and what is not
 
-Reader V3's weights and network are public work of others ([THIRD_PARTY.md](THIRD_PARTY.md)). We trained no network for this entry. The sheet finder, the written side from fibres, the thinning and the runner are ours.
+Reader V3's weights and network are public work of others ([THIRD_PARTY.md](THIRD_PARTY.md)). No network trained by us is in this package; those we trained in development are in [TRAINING_DATA.md](TRAINING_DATA.md#4-networks-we-trained-that-are-not-in-this-package). The sheet finder, the written side from fibres, the thinning and the runner are ours.

@@ -10,7 +10,7 @@ What the program offers:
 - **You can stop it and go on.** The result was the same, byte for byte, on the same card: in small tests of this version, and in two larger tests of an earlier version with another filter. The largest run on a complete copy of its box had 880 crops, all read. The other test visited 10,360 crops and read 2,375. **It used a partial copy, with 336 of the 5,148 blocks of its box (6.5%), and tests stopping and going on, not reading.**
 - **It can split a job over several cards,** all writing into one output folder. We have tested the parts on one card only.
 
-The ink reader is **Reader V3, by Domenico Russo**. That is his work and not ours, and we trained no network. The sheet finder, the choice of the written side, the filter and the runner are ours.
+The ink reader is **Reader V3, by Domenico Russo**. That is his work and not ours. No network trained by us is in this package. In development we trained some that are not used, four of these runs on a judged volume, PHerc1447, below its reserved third ([where](entry/TRAINING_DATA.md#4-networks-we-trained-that-are-not-in-this-package)). The sheet finder, the choice of the written side, the filter and the runner are ours.
 
 ## Evidence
 
@@ -110,6 +110,8 @@ In the folder [speed-test](speed-test):
   | PHerc0211 | 97.5% | no, partly used to choose the rule's window |
   | PHerc0358 | 96.4% | yes |
 
+  "Yes" means new to the present rule. An earlier fibre rule had been tuned on PHerc0125 and tried on PHerc0358. It failed and was dropped, and we knew that when we made the present one.
+
 - **A side is always taken.** Where a crop gives no sign of the written side, the program takes one by default and does not say so. On made-up sheets lying across the z axis this happened everywhere.
 - **The middle of a roll is fitted poorly.** On made-up round sheets the fit was poor when the middle of the roll lay in the crop, and good once it lay 150 voxels or more from the middle of the crop. We have not measured this on a scan.
 - **Only scans of about 7.5 to 9.47 um a voxel fit.** Coarser ones are refused, because a crop would be over 2.5 mm. Finer ones are read with only a warning, although the method was made for 8 to 9 um. All our figures come from scans of 8.64 to 9.366 um.
@@ -181,3 +183,5 @@ No speed or accuracy figure of ours was changed, and none was measured again.
 **On 22 December 2026, late:** the paragraph "With three streams" and its table, from new runs; the rows "Streams" and `runs.tsv` and the sentence on the last run were fitted to it. No older figure was changed.
 
 **On 23 December 2026:** corrected the extra time on slow cores (62% and 5% became 63% and 2%); added the second reason why two first tries were void, `streams3.tsv` and `auc.tsv`. One sentence on the spread of our run times was taken out. Nothing was measured again.
+
+**Corrected on 23 December 2026:** "we trained no network", here and on the other pages. It is true of the package only: in development we trained networks that are not used in it. The line under the table of the written side, on an earlier fibre rule, is new. [TRAINING_DATA.md](entry/TRAINING_DATA.md) now also gives the earlier use of PHerc0358 and what ran in the reserved thirds of PHerc0191 and PHerc0125, one open case on PHerc1447, and more places where detectors ran or a scan was measured. Nothing was measured again.

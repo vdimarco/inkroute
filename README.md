@@ -4,7 +4,7 @@ By Vaughn DiMarco. MIT licence for our own code.
 
 **For people who have a scan of a scroll and no finished segmentation.** inkroute reads the raw CT in small crops, finds the sheets inside each crop by itself, and writes an ink score for every voxel. It needs no mesh and no centre line. With a surface, `look.py` shows the scores on it, without a new run.
 
-**The ink reader is [Reader V3](https://github.com/DomRusso2/reader-v3), by Domenico Russo.** We trained no network. The sheet finder, the choice of the written side, the filter and the runner are ours. His newer Readers V4 and V5 are not supported.
+**The ink reader is [Reader V3](https://github.com/DomRusso2/reader-v3), by Domenico Russo.** No network trained by us is in this package. In development we trained some that are not used, four of these runs on a judged volume, PHerc1447, below its reserved third ([where](entry/TRAINING_DATA.md#4-networks-we-trained-that-are-not-in-this-package)). We also ran detectors with fixed weights in the reserved thirds of PHerc0191 and PHerc0125, which the prize rules allow ([what ran there](entry/TRAINING_DATA.md#what-ran-in-the-reserved-thirds)). The sheet finder, the choice of the written side, the filter and the runner are ours. His newer Readers V4 and V5 are not supported.
 
 **[HerculeX](https://github.com/adambetka2/HerculeX),** by Adam Betka, also starts from the raw scan and by default uses the same reader. It lays the sheets out and shows flat ink maps of whole scrolls; inkroute gives a score volume. We have not run it.
 
@@ -47,7 +47,7 @@ The scan must be an 8-bit OME-Zarr volume in a local folder, with voxels of abou
 
 ## What it offers
 
-- **The written side, chosen from the fibres in one crop.** On four scrolls it faces the organisers' published scroll centre at 96.4% to 99.5% of the points. This is agreement and no proof, at 113 keV only, in places that are easier than most; one of the four helped to choose the rule. On PHerc0846B it agrees with a mesh on only 21%; which is right is not settled. Both other programs use the fibres too; vesuvius-ink3d keeps both sides where the sign is weak.
+- **The written side, chosen from the fibres in one crop.** On four scrolls it faces the organisers' published scroll centre at 96.4% to 99.5% of the points. This is agreement and no proof, at 113 keV only, in places that are easier than most; one of the four helped to choose the rule, and an earlier rule, which failed, had been tuned on another and tried on a third. On PHerc0846B it agrees with a mesh on only 21%; which is right is not settled. Both other programs use the fibres too; vesuvius-ink3d keeps both sides where the sign is weak.
 - **Stop and go on.** On the same card the result had the same bytes on 880 crops of a real scan with an earlier filter. This version was tested on made-up volumes only.
 - **One output volume in the shape of the scan,** also from several cards (tested on one card).
 
