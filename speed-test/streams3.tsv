@@ -1,0 +1,13 @@
+run	set	pair	program	box	begin	seconds	loop_seconds	crops_read	cores	counts	note
+try1-theirs	three streams	1	vesuvius-ink3d	0_0	18:36:20	1697.7	1689	180	1 fast, 7 slow	no	first try, void: paused for heat, watcher blind for up to a minute
+try1-ours	three streams	1	inkroute	0_0	19:04:44	732.6	729	800	1 fast, 7 slow	no	first try, void: paused for heat, watcher blind for up to a minute
+try2-ours	three streams	2	inkroute	0_0	19:21:51	742.8	739.6	800	1 fast, 7 slow	no	first try, void: paused for heat, watcher blind for up to a minute
+try2-theirs	three streams	2	vesuvius-ink3d	0_0	19:37:03	1671.5	1659	180	1 fast, 7 slow	no	first try, void: paused for heat, watcher blind for up to a minute
+try3-theirs	three streams	3	vesuvius-ink3d	0_0	20:10:15	1549.0	1541	180	8 slow	no	first try, void: paused for heat
+try3-ours	three streams	3	inkroute	0_0	20:36:04	637.8	635.8	800	8 slow	no	first try, void: paused for heat
+round1-theirs	three streams	1	vesuvius-ink3d	0_0	20:48:50	1640.0	1631	180	8 slow	yes	-
+round1-ours	three streams	1	inkroute	0_0	21:16:16	746.2	743.5	800	8 slow	yes	-
+round2-ours	three streams	2	inkroute	0_0	21:34:12	671.7	669.6	800	8 slow	yes	-
+round2-theirs	three streams	2	vesuvius-ink3d	0_0	21:48:24	1728.4	1720	180	8 slow	yes	-
+round3-theirs	three streams	3	vesuvius-ink3d	0_0	22:22:26	1714.0	1706	180	8 slow	yes	-
+round3-ours	three streams	3	inkroute	0_0	22:51:00	692.7	690.4	800	8 slow	yes	-

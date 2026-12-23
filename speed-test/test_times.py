@@ -33,6 +33,31 @@ class Recorded(unittest.TestCase):
             self.assertEqual(re.search('median of the pairs.*', part)[0].split()[-2:], median)
             self.assertEqual(re.search('ratio of the medians.*', part)[0].split()[-2:], medians)
 
+    def test_three_streams(self):
+        """The table "With three streams" of SPEED.md, and the first tries, from streams3.tsv."""
+        page, said = (HERE.parent/'SPEED.md').read_text(), printed(HERE/'streams3.tsv')
+        found = re.findall(r'^\| (\d) \(repeat\) \| (\.\d\d) \| ([\d,]+) s \| ([\d,]+) s \|$', page, re.M)
+        self.assertEqual(len(found), 3)
+        for k, ratio, ours, theirs in found:
+            self.assertEqual(re.search(rf'  pair {k} .*', said)[0].split()[-4:-1], [ours, theirs, ratio])
+        rows = [r.split('\t') for r in (HERE/'streams3.tsv').read_text().splitlines()[1:]]
+        first = {who: [f'{float(r[6]):,.0f}' for r in rows if r[0].startswith('try') and r[3] == who] for who in ('inkroute', 'vesuvius-ink3d')}
+        self.assertIn('took {} , {} and {} seconds with ours and {}, {} and {} with theirs'.replace(' ,', ',').format(*first['inkroute'], *first['vesuvius-ink3d']), page)
+        self.assertEqual([r[10] for r in rows], ['no']*6+['yes']*6)
+
+    def test_auc_by_sheet_and_box(self):
+        """auc.tsv: the figures of the page, and each sheet as large as its boxes together."""
+        page, rows = (HERE.parent/'SPEED.md').read_text(), [r.split('\t') for r in (HERE/'auc.tsv').read_text().splitlines()[1:]]
+        mean3 = [r for r in rows if r[3].startswith('mean over 3')]
+        sheets, boxes = [r for r in mean3 if r[1] == 'all'], [r for r in mean3 if r[1] != 'all']
+        self.assertEqual((len(sheets), len(boxes)), (3, 6))
+        for s in sheets:
+            self.assertEqual(int(s[2]), sum(int(b[2]) for b in boxes if b[0] == s[0]))
+            self.assertIn(s[4][1:], page)
+        self.assertEqual([f'{sum(float(s[k]) for s in sheets)/3:.4f}'[1:] for k in (4, 5)], ['.8534', '.8343'])
+        self.assertEqual(sum(float(b[5]) > float(b[4]) for b in boxes), 4)
+        self.assertIn('AUC {} against {} for theirs'.format(boxes[0][4][1:], boxes[0][5][1:]), page)
+
     def test_void_runs_are_in_the_table_and_do_not_count(self):
         rows = (HERE/'runs.tsv').read_text().splitlines()
         void = [r for r in rows if 'void' in r]

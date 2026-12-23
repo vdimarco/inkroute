@@ -62,7 +62,7 @@ The same, pair by pair, with every ratio rounded up. All of these runs read the 
 | First set, pair 2, beside a game | slow only | .43 | 1,177 s | 2,252 s |
 | First set, pair 3, beside a game | slow only | .47 | 1,135 s | 1,969 s |
 
-**The speed depends on the processor.** In the second set our own whole runs spread from 610 to 997 seconds. The logs point to the processor: the slow pair had only slow cores, the other two had three fast ones among their eight. Slow cores cost our program about 62% more time and theirs about 5%. So expect about .3 with fast cores and just under .5 on slow cores only, with one stream on this card, and on ag896 our AUC is .0175 lower. This is the best explanation in the logs and no experiment. Our queue chose the cores; both programs of a pair had the same ones.
+**The speed depends on the processor.** In the second set pair 1 had only slow cores, pairs 2 and 3 had three fast ones among their eight. Against the mean of those two, slow cores cost our program about 63% more time and theirs about 2%, which is within their own spread. So expect about .3 with fast cores and just under .5 on slow cores only, with one stream on this card, and on ag896 our AUC is .0175 lower. That the cores cause this is the best explanation in the logs and no experiment. Our queue chose the cores; both programs of a pair had the same ones.
 
 **With three streams.** The runs above used one stream. On 22 December 2026 we timed `--streams 3` against theirs on the same box, in three rounds, on slow processor cores only, and on ag896 our AUC is .0175 lower. Ratios are rounded up:
 
@@ -72,7 +72,7 @@ The same, pair by pair, with every ratio rounded up. All of these runs read the 
 | 2 (repeat) | .32 | 672 s | 1,728 s |
 | 3 (repeat) | .33 | 693 s | 1,714 s |
 
-All three first tries were void, because our queue had paused them for heat. The first two, unlike the rounds in the table, also had one fast core among their eight. The first tries took 733, 743 and 638 seconds with ours and 1,698, 1,672 and 1,549 with theirs, and on ag896 our AUC is .0175 lower. There was no run with one stream beside these, so they do not show that three streams are faster than one. The output was the same, byte for byte, as with one stream. Our watcher of the card is known to miss short visits of other programs; it wrote down one in round 2 and one in round 3. These runs are not in the folder `speed-test` and change no verdict above.
+All three first tries were void, because our queue had paused them for heat; in the first two our watcher of the card was also blind for up to a minute. The first two, unlike the rounds in the table, also had one fast core among their eight. The first tries took 733, 743 and 638 seconds with ours and 1,698, 1,672 and 1,549 with theirs, and on ag896 our AUC is .0175 lower. There was no run with one stream beside these, so they do not show that three streams are faster than one. The output was the same, byte for byte, as with one stream. Our watcher of the card is known to miss short visits of other programs; it wrote down one in round 2 and one in round 3. All twelve runs are in `speed-test/streams3.tsv`; they change no verdict.
 
 **By whole runs** instead of the steady rate, ours over theirs is .37 (median of pairs) and .36 (ratio of medians) in the second set, and .53 and .58 in the first. On slow cores only, the second set gave .58 (its pair 1), and on ag896 our AUC is .0175 lower. Under our older rule, which also asked for at most one half by whole runs, the second set would have passed and the first would have failed.
 
@@ -89,6 +89,7 @@ We changed the rules twice, and both changes made the test easier to pass. **Fir
 In the folder [speed-test](speed-test):
 
 - **`runs.tsv`:** all 29 runs timed before 16:00 on 22 December 2026, also the void ones, the warm-up and the other boxes. One run that we stopped after about two minutes is not in it (see "Order" below).
+- **`streams3.tsv`:** the twelve runs with three streams, six of them void; their logs are not here. **`auc.tsv`:** the AUC by sheet and by box.
 - **`logs.txt`:** what both programs printed in these runs, theirs with its settings. Only folder names are replaced. The card's readings every 2 seconds are not here.
 - **`times.py`** works out the ratios of this page from `runs.tsv`: `python times.py`.
 - **`pair.sh`** runs one pair of your own with the same two command lines. It is not the script we ran: what only served our computer is left out, and it was tried with stand-ins for both programs only.
@@ -178,3 +179,5 @@ No speed or accuracy figure of ours was changed, and none was measured again.
 **Later still:** the links at the top, the box size, words on HerculeX. Two repetitions left the details: the whole runs of the first set, and how the rule for void pairs was loosened. Both stand under "Evidence".
 
 **On 22 December 2026, late:** the paragraph "With three streams" and its table, from new runs; the rows "Streams" and `runs.tsv` and the sentence on the last run were fitted to it. No older figure was changed.
+
+**On 23 December 2026:** corrected the extra time on slow cores (62% and 5% became 63% and 2%); added the second reason why two first tries were void, `streams3.tsv` and `auc.tsv`. One sentence on the spread of our run times was taken out. Nothing was measured again.

@@ -1,0 +1,16 @@
+sheet	box	points	read_as	inkroute	vesuvius-ink3d
+w00	all	30905	mean over 3 voxels to each side	0.8690	0.8777
+w00	all	30905	mean over 4 voxels to each side	0.8716	0.8769
+w00	all	30905	greatest within 4 voxels	0.8626	0.8610
+ag896	all	18750	mean over 3 voxels to each side	0.8540	0.8715
+ag896	all	18750	mean over 4 voxels to each side	0.8547	0.8706
+ag896	all	18750	greatest within 4 voxels	0.8540	0.8665
+ag405	all	10558	mean over 3 voxels to each side	0.8373	0.7538
+ag405	all	10558	mean over 4 voxels to each side	0.8367	0.7533
+ag405	all	10558	greatest within 4 voxels	0.8035	0.7491
+w00	0_0	10792	mean over 3 voxels to each side	0.7827	0.8333
+w00	0_1	10117	mean over 3 voxels to each side	0.9000	0.9059
+w00	0_2	9996	mean over 3 voxels to each side	0.9061	0.9048
+ag896	1_0	9419	mean over 3 voxels to each side	0.8014	0.8184
+ag896	1_1	9331	mean over 3 voxels to each side	0.9015	0.9464
+ag405	2_0	10558	mean over 3 voxels to each side	0.8373	0.7538
