@@ -54,11 +54,16 @@ def decoded(path, b):
         raise SystemExit(f'STOP: {path} is compressed or has several channels. Save it again without compression, for example: tiffcp -c none IN OUT')
     w, h, dtype = one[256], one[257], np.dtype(f'{e}{"?uif"[one.get(339, 1)]}{one[258]//8}')
     tiled = 322 in one
-    tw, th, offsets = (one[322], one[323], tag[324]) if tiled else (w, min(one.get(278, h), h), tag[273])
+    tw, th, offsets, sizes = (one[322], one[323], tag[324], tag[325]) if tiled else (w, min(one.get(278, h), h), tag[273], tag[279])
     out, across = np.empty((h, w), 'f4'), -(-w//tw)
+    missing = f'STOP: a strip or tile of {path} is missing or shorter than its header says, so the file was not read'
+    if not len(offsets) == len(sizes) == -(-h//th)*across:
+        raise SystemExit(missing)
     for i, at in enumerate(offsets):
         y, x = i//across*th, i % across*tw
         rows = th if tiled else min(th, h-y)
+        if sizes[i] < rows*tw*dtype.itemsize:
+            raise SystemExit(missing)
         part = np.frombuffer(b, dtype, rows*tw, at).reshape(rows, tw)[:h-y, :w-x]
         out[y:y+len(part), x:x+part.shape[1]] = part
     return out
@@ -151,12 +156,14 @@ class Ink:
             print('NOTE: no folder "progress" beside this volume. If the run was not finished, the missing part is not shown as "not read".')
 
     def why(self, q):
-        """For every point the number of its reason in WHY, 0 if its voxel was read or may have been."""
-        v = np.rint(q).astype(int)
-        k = np.clip(v, 0, self.shape-1)//self.chunk
-        out = np.where(k[:, 0] > self.last[k[:, 1], k[:, 2]], 3, 0)
-        out[((v < self.lo) | (v >= self.hi)).any(1)] = 2
-        out[((v < 0) | (v >= self.shape)).any(1)] = 1
+        """For every point the number of its reason in WHY, 0 if all voxels that its score is mixed from were read or may have been.
+        A share of a voxel below 1/256 does not count: places are 32-bit numbers, and 87 may come as 87.001."""
+        low, high, out = np.floor(q+1/256).astype(int), np.ceil(q-1/256).astype(int), np.zeros(len(q), int)
+        for d in np.ndindex(2, 2, 2):
+            k = np.clip(np.where(d, high, low), 0, self.shape-1)//self.chunk
+            out[k[:, 0] > self.last[k[:, 1], k[:, 2]]] = 3
+        out[((low < self.lo) | (high >= self.hi)).any(1)] = 2
+        out[((low < 0) | (high >= self.shape)).any(1)] = 1
         return out
 
     def stored(self, q):

@@ -3,9 +3,9 @@
 It writes an OME-Zarr folder (Zarr 2) of 264 x 264 x 264 voxels, unsigned 8 bits, axes z, y, x, 8.64 um, stored as the organisers store their
 volumes: one level "0", uncompressed blocks of 128. Inside a cylinder are rolled sheets of grey papyrus; outside it everything is 0, which the program
 reads as "nothing known". There is no ink in it; it shows that the program runs, not that it reads."""
+import argparse
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
 
@@ -42,4 +42,6 @@ def main(folder):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('folder', help='the folder to write, for example example-8.640um.zarr; it must not exist yet')
+    main(p.parse_args().folder)

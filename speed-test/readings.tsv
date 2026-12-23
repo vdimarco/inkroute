@@ -1,0 +1,100 @@
+scroll	figure	read_as	sheet	inkroute	vesuvius-ink3d
+PHerc0841	AUC	at the point	w00	0.8642	0.8741
+PHerc0841	AUC	at the point	ag896	0.8529	0.8690
+PHerc0841	AUC	at the point	ag405	0.8377	0.7513
+PHerc0841	AUC	at the point	mean	0.8516	0.8315
+PHerc0841	lower end of the 95% range	at the point	mean	0.8009	0.7746
+PHerc0841	upper end of the 95% range	at the point	mean	0.8906	0.8821
+PHerc0841	inkroute less vesuvius-ink3d, and its 95% range	at the point	mean	+0.0202	-0.0415 to +0.0750
+PHerc0841	cutoff that finds 80% of the ink	at the point	all	0.2854	0.3374
+PHerc0841	points labelled ink	at the point	all	16041	16041
+PHerc0841	of these found	at the point	all	12833	12833
+PHerc0841	points labelled blank	at the point	all	44172	44172
+PHerc0841	of these marked	at the point	all	10777	10645
+PHerc0841	blank points marked, %	at the point	all	24.4	24.1
+PHerc0841	points with a score of 0	at the point	all	148	3
+PHerc0841	of these labelled ink	at the point	all	0	1
+PHerc0841	AUC	mean over 3 voxels to each side	w00	0.8690	0.8777
+PHerc0841	AUC	mean over 3 voxels to each side	ag896	0.8540	0.8715
+PHerc0841	AUC	mean over 3 voxels to each side	ag405	0.8373	0.7538
+PHerc0841	AUC	mean over 3 voxels to each side	mean	0.8534	0.8343
+PHerc0841	lower end of the 95% range	mean over 3 voxels to each side	mean	0.8027	0.7763
+PHerc0841	upper end of the 95% range	mean over 3 voxels to each side	mean	0.8918	0.8850
+PHerc0841	inkroute less vesuvius-ink3d, and its 95% range	mean over 3 voxels to each side	mean	+0.0191	-0.0451 to +0.0749
+PHerc0841	cutoff that finds 80% of the ink	mean over 3 voxels to each side	all	0.2835	0.3402
+PHerc0841	points labelled ink	mean over 3 voxels to each side	all	16041	16041
+PHerc0841	of these found	mean over 3 voxels to each side	all	12833	12833
+PHerc0841	points labelled blank	mean over 3 voxels to each side	all	44172	44172
+PHerc0841	of these marked	mean over 3 voxels to each side	all	10498	10306
+PHerc0841	blank points marked, %	mean over 3 voxels to each side	all	23.8	23.3
+PHerc0841	points with a score of 0	mean over 3 voxels to each side	all	31	0
+PHerc0841	of these labelled ink	mean over 3 voxels to each side	all	0	0
+PHerc0841	AUC	greatest within 4 voxels	w00	0.8626	0.8610
+PHerc0841	AUC	greatest within 4 voxels	ag896	0.8540	0.8665
+PHerc0841	AUC	greatest within 4 voxels	ag405	0.8035	0.7491
+PHerc0841	AUC	greatest within 4 voxels	mean	0.8400	0.8255
+PHerc0841	lower end of the 95% range	greatest within 4 voxels	mean	0.7869	0.7667
+PHerc0841	upper end of the 95% range	greatest within 4 voxels	mean	0.8846	0.8773
+PHerc0841	inkroute less vesuvius-ink3d, and its 95% range	greatest within 4 voxels	mean	+0.0145	-0.0411 to +0.0626
+PHerc0841	cutoff that finds 80% of the ink	greatest within 4 voxels	all	0.3605	0.3757
+PHerc0841	points labelled ink	greatest within 4 voxels	all	16041	16041
+PHerc0841	of these found	greatest within 4 voxels	all	12833	12833
+PHerc0841	points labelled blank	greatest within 4 voxels	all	44172	44172
+PHerc0841	of these marked	greatest within 4 voxels	all	10526	11241
+PHerc0841	blank points marked, %	greatest within 4 voxels	all	23.8	25.4
+PHerc0841	points with a score of 0	greatest within 4 voxels	all	23	0
+PHerc0841	of these labelled ink	greatest within 4 voxels	all	0	0
+PHerc0841	AUC, a missing voxel counted as 0	at the point	w00	0.8642	0.8738
+PHerc0841	AUC, a missing voxel counted as 0	at the point	ag896	0.8529	0.8688
+PHerc0841	AUC, a missing voxel counted as 0	at the point	ag405	0.8377	0.7514
+PHerc0841	AUC, a missing voxel counted as 0	at the point	mean	0.8516	0.8313
+PHerc0841	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	w00	0.8690	0.8773
+PHerc0841	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	ag896	0.8540	0.8714
+PHerc0841	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	ag405	0.8373	0.7539
+PHerc0841	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	mean	0.8534	0.8342
+PHerc0841	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	w00	0.8716	0.8769
+PHerc0841	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	ag896	0.8547	0.8706
+PHerc0841	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	ag405	0.8367	0.7533
+PHerc0841	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	mean	0.8543	0.8336
+PHerc1447	AUC	at the point	w058	0.8886	0.8863
+PHerc1447	AUC	at the point	w060	0.8130	0.8038
+PHerc1447	AUC	at the point	mean	0.8508	0.8450
+PHerc1447	cutoff that finds 80% of the ink	at the point	all	0.2574	0.2872
+PHerc1447	points labelled ink	at the point	all	20244	20244
+PHerc1447	of these found	at the point	all	16196	16196
+PHerc1447	points labelled blank	at the point	all	40529	40529
+PHerc1447	of these marked	at the point	all	13261	11424
+PHerc1447	blank points marked, %	at the point	all	32.7	28.2
+PHerc1447	points with a score of 0	at the point	all	45	55
+PHerc1447	of these labelled ink	at the point	all	44	33
+PHerc1447	AUC	mean over 3 voxels to each side	w058	0.8897	0.8894
+PHerc1447	AUC	mean over 3 voxels to each side	w060	0.8097	0.8050
+PHerc1447	AUC	mean over 3 voxels to each side	mean	0.8497	0.8472
+PHerc1447	cutoff that finds 80% of the ink	mean over 3 voxels to each side	all	0.2511	0.2897
+PHerc1447	points labelled ink	mean over 3 voxels to each side	all	20244	20244
+PHerc1447	of these found	mean over 3 voxels to each side	all	16196	16196
+PHerc1447	points labelled blank	mean over 3 voxels to each side	all	40529	40529
+PHerc1447	of these marked	mean over 3 voxels to each side	all	13128	10996
+PHerc1447	blank points marked, %	mean over 3 voxels to each side	all	32.4	27.1
+PHerc1447	points with a score of 0	mean over 3 voxels to each side	all	17	19
+PHerc1447	of these labelled ink	mean over 3 voxels to each side	all	17	16
+PHerc1447	AUC	greatest within 4 voxels	w058	0.9073	0.8974
+PHerc1447	AUC	greatest within 4 voxels	w060	0.7931	0.7934
+PHerc1447	AUC	greatest within 4 voxels	mean	0.8502	0.8454
+PHerc1447	cutoff that finds 80% of the ink	greatest within 4 voxels	all	0.2969	0.3121
+PHerc1447	points labelled ink	greatest within 4 voxels	all	20244	20244
+PHerc1447	of these found	greatest within 4 voxels	all	16196	16196
+PHerc1447	points labelled blank	greatest within 4 voxels	all	40529	40529
+PHerc1447	of these marked	greatest within 4 voxels	all	12025	10879
+PHerc1447	blank points marked, %	greatest within 4 voxels	all	29.7	26.8
+PHerc1447	points with a score of 0	greatest within 4 voxels	all	2	14
+PHerc1447	of these labelled ink	greatest within 4 voxels	all	2	13
+PHerc1447	AUC, a missing voxel counted as 0	at the point	w058	0.8886	0.8855
+PHerc1447	AUC, a missing voxel counted as 0	at the point	w060	0.8130	0.8023
+PHerc1447	AUC, a missing voxel counted as 0	at the point	mean	0.8508	0.8439
+PHerc1447	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	w058	0.8897	0.8875
+PHerc1447	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	w060	0.8097	0.8033
+PHerc1447	AUC, a missing voxel counted as 0	mean over 3 voxels to each side	mean	0.8497	0.8454
+PHerc1447	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	w058	0.8906	0.8879
+PHerc1447	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	w060	0.8075	0.8008
+PHerc1447	AUC, a missing voxel counted as 0	mean over 4 voxels to each side	mean	0.8491	0.8444

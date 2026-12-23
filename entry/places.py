@@ -126,7 +126,7 @@ def main(argv=None):
     csv.writer(text, lineterminator='\n').writerows([['place', 'z', 'y', 'x', 'z0', 'z1', 'y0', 'y1', 'x0', 'x1', 'strong', 'times_usual', 'highest'], *rows])
     a.out.write_text(text.getvalue())
     print(f'WROTE {a.out}: {len(rows)} places. Strong here means a score of {cut} or more: {above[cut]/above[1]:.2%} of the {above[1]:,} scores above 0.')
-    print(f'"times_usual" is {rows[0][11]} for the first place and {rows[-1][11]} for the last one listed. High values come without ink too: a run of the made-up volume gave 3.58.')
+    print(f'"times_usual" is {rows[0][11]} for the first place and {rows[-1][11]} for the last one listed. High values come without ink too: a run of the made-up volume gave 2.96 with --read and 3.58 without it.')
     print('This is no proof of ink: a list comes out of any run, also of a scan without ink. Look at each place in the scan.')
     if late:
         print(f'NOTE: {late} blocks belong to layers that are not finished. They are not counted.')

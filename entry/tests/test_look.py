@@ -145,6 +145,24 @@ class Files(Case):
             with self.assertRaisesRegex(SystemExit, words):
                 look.tiff(self.at/name)
 
+    def test_a_strip_or_tile_that_is_missing_or_short_is_refused(self):
+        """A header can name more rows than the file holds. Such a file must never be drawn as if it were whole."""
+        a = np.arange(24*20.).reshape(24, 20).astype('f4')
+        for how, names in ((dict(rows=8), (273, 279)), (dict(tile=(16, 16)), (324, 325))):
+            tif(self.at/'whole.tif', a, **how)
+            b = (self.at/'whole.tif').read_bytes()
+            start, = struct.unpack_from('<I', b, 4)
+            at = {struct.unpack_from('<H', b, start+2+12*i)[0]: start+2+12*i for i in range(struct.unpack_from('<H', b, start)[0])}
+            n, sizes = struct.unpack_from('<II', b, at[names[1]]+4)
+            short, few = bytearray(b), bytearray(b)
+            struct.pack_into('<I', short, sizes+4*(n-1), 4)                # the last part is said to hold one number only
+            for t in names:
+                struct.pack_into('<I', few, at[t]+4, n-1)                  # one part less than the size of the picture needs
+            for bad in (short, few):
+                (self.at/'bad.tif').write_bytes(bad)
+                with self.assertRaisesRegex(SystemExit, 'strip or tile'):
+                    look.tiff(self.at/'bad.tif')
+
     def test_colours_and_what_they_mean(self):
         p, s = flat()
         p[:3, :3] = -1
@@ -302,6 +320,34 @@ class NotRead(Case):
         self.assertEqual((set(np.unique(got[:81, :50])), set(np.unique(got[:81, 50:101]))), ({90}, {1}))
         self.assertIn(f'{51/101:.1%} outside the range of the run', said)
 
+    def test_no_score_is_mixed_with_a_voxel_that_was_not_read(self):
+        """Ink of 200 in every voxel that was read and 0 in all others: a place shows 200 or that it was not read, never something between."""
+        read, a = np.zeros((176, 176, 176), bool), np.zeros((176, 176, 176), 'u1')
+        read[20:150, 10:140, 30:170] = True
+        read[88:, :88, :88] = False                                        # a run that was stopped: this tower has finished one layer, the others two
+        a[read] = 200
+        marks = {'0-0': 0, '0-1': 1, '1-0': 1, '1-1': 1}
+        ink = look.Ink(ink_volume(self.at/'i', a, box=[20, 150, 10, 140, 30, 170], tower=1, marks=marks))
+        rng = np.random.default_rng(0)
+        q = np.concatenate([rng.uniform(5, 172, (40000, 3)), rng.uniform(86, 90, (40000, 3))])
+        w = ink.why(q)
+        self.assertGreater((w == 0).sum(), 20000)
+        np.testing.assert_allclose(look.values(ink.scan, q[w == 0]), 200, atol=2.4)      # at most 1/256 along each of the three axes
+        whole = np.argwhere(read)[::97]                                    # and no voxel that was read is lost
+        self.assertFalse(ink.why(whole.astype(float)).any())
+        for noise in (-.002, .002):                                        # not even with the rounding of 32-bit places
+            self.assertFalse(ink.why(whole+noise).any())
+
+    def test_a_picture_across_the_edge_of_the_range(self):
+        """The same through the program: a slanted sheet leaves the range, and no pixel is darker than the ink."""
+        a = np.zeros((100, 110, 140), 'u1')
+        a[:60] = 200
+        ink = ink_volume(self.at/'i', a, box=[0, 60, 0, 110, 0, 140])
+        for more in ((), ('--voxels', 0), ('--largest',)):
+            got, _ = self.look(ink, self.segment(*flat(z=30.3, tilt=.37)), *more)
+            shown = got[:81, :101]
+            self.assertEqual(set(np.unique(shown)), {1, 200}, more)
+
     def test_a_tower_that_is_not_finished(self):
         a = np.full((200, 110, 140), 90, 'u1')
         p, s = flat()
@@ -378,7 +424,7 @@ class AsAVisitor(Case):
         """The commands under "Look at the ink on a segment", typed in a copy of the package. The ink comes from the stand-in. Packages that are not in
         requirements.lock end the program if anything asks for them."""
         home = self.at/'inkroute'
-        shutil.copytree(HERE.parent, home, ignore=shutil.ignore_patterns('__pycache__', 'tests', 'venv', '*.zarr', '*.pth', 'scans', 'out'))
+        shutil.copytree(HERE.parent, home, ignore=shutil.ignore_patterns('__pycache__', 'tests', 'venv', '*.zarr', '*.tifxyz', '*.tif', '*.pth', 'scans', 'out'))
         for name in ('scipy', 'tifffile', 'PIL'):
             (home/f'{name}.py').write_text('raise SystemExit("STOP: not installed")')
         section = (home/'README.md').read_text().split('## Look at the ink on a segment')[1].split('```')[1]

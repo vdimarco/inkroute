@@ -1,6 +1,7 @@
 """The ratios of our speed test, worked out again from the table of all runs:     python times.py [RUNS.tsv]
 
-runs.tsv, beside this file, has one row for each timed run of 22 December 2026, also for the runs that do not count. pair.sh writes a table of the same
+runs.tsv, beside this file, has one row for each timed run of 22 December 2026, also for the runs that do not count. streams3.tsv and runs1447.tsv
+have the same form: the runs with three streams, and those on PHerc1447. pair.sh writes a table of the same
 form for runs of your own. Python 3.12, no other package.
 
 Steady rate: the seconds in the crop loop for each crop read, divided by the volume that one step adds: 88 voxels a side in inkroute, 128 in
@@ -46,6 +47,7 @@ def main(argv):
         print(f'\n{name} set{"":<12}{"cores":<18}{"ours, s":>9}{"theirs, s":>11}{"steady rate":>13}{"whole run":>11}')
         for k, (a, b) in found.items():
             print(f'  pair {k:<14}{a["cores"]:<18}{whole(a):>9,.0f}{whole(b):>11,.0f}{up(steady(a)/steady(b)):>13}{up(whole(a)/whole(b)):>11}')
+        print(f'  {"all pairs together":<37}{sum(whole(a) for a, _ in found.values()):>9,.0f}{sum(whole(b) for _, b in found.values()):>11,.0f}')
         for what, f in (('median of the pairs', lambda m: median(m(a)/m(b) for a, b in found.values())),
                         ('ratio of the medians', lambda m: median(m(a) for a, _ in found.values())/median(m(b) for _, b in found.values()))):
             print(f'  {what:<57}{up(f(steady)):>13}{up(f(whole)):>11}')

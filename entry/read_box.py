@@ -27,6 +27,15 @@ def main(argv=None):
     p.add_argument('--device', default='cuda')
     p.add_argument('--go', action='store_true', help='download and run; without it the program only says how much it would download')
     a = p.parse_args(argv)
+    if a.go and a.device.startswith('cuda'):
+        try:
+            import torch
+
+            has_card = bool(torch.cuda.is_available())
+        except Exception:
+            has_card = False
+        if not has_card:
+            raise SystemExit('STOP: no usable graphics card was found, and nothing was downloaded. If this computer has an NVIDIA card, check first that nvidia-smi shows CUDA 13.0 or higher and that the packages are installed and, if you made a virtual environment, that it is active (README.md, "Install"). Without a card, run again with --device cpu; that is very slow: the made-up volume of README.md, 22 crops, took about 20 minutes on 4 processor cores. It was not tried on a real box.')
     if a.go and not Path(a.weights).is_file():
         raise SystemExit(f'STOP: the weights {a.weights} are not there. Fetch them first: README.md, "Install", step 3. Nothing was downloaded.')
     if not a.around and min(q-p for p, q in zip(a.box[::2], a.box[1::2])) < 351:

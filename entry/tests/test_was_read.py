@@ -94,6 +94,22 @@ class Mask(unittest.TestCase):
                 self.assertTrue((want == 2).any())
                 self.assertIn(f'CHECKED: the run read {read} crops', said)
 
+    def test_the_same_command_once_more_after_the_end(self):
+        """A second run that reads nothing leaves the check in place; after a third, or a second that read something, the count is not compared."""
+        again = self.run_quietly(self.run_quietly(self.d/'again'))
+        want, read = expected(self.a)
+        got, said, _ = self.mask(again)
+        np.testing.assert_array_equal(got, want)
+        self.assertIn(f'CHECKED: the run read {read} crops', said)
+        self.assertNotIn('NOT CHECKED', said)
+        lines = (again/'finished.jsonl').read_text().splitlines()
+        self.assertEqual([json.loads(q)['read'] for q in lines], [read, 0])
+        for other in ([*lines, lines[1]], [lines[0], json.dumps({**json.loads(lines[1]), 'read': 1})], lines[1:]):
+            (again/'finished.jsonl').write_text('\n'.join(other)+'\n')
+            got, said, _ = self.mask(again)
+            np.testing.assert_array_equal(got, want)
+            self.assertIn('NOT CHECKED', said)
+
     def test_a_run_that_was_not_finished(self):
         shutil.copytree(self.d/'ink', self.d/'half')
         mark, = (self.d/'half/progress').iterdir()

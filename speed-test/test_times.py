@@ -1,5 +1,6 @@
 """Tests of times.py on our recorded runs, and of pair.sh with stand-ins for both programs. No card, no scan.     python test_times.py"""
 import contextlib
+import csv
 import io
 from pathlib import Path
 import re
@@ -44,6 +45,56 @@ class Recorded(unittest.TestCase):
         first = {who: [f'{float(r[6]):,.0f}' for r in rows if r[0].startswith('try') and r[3] == who] for who in ('inkroute', 'vesuvius-ink3d')}
         self.assertIn('took {} , {} and {} seconds with ours and {}, {} and {} with theirs'.replace(' ,', ',').format(*first['inkroute'], *first['vesuvius-ink3d']), page)
         self.assertEqual([r[10] for r in rows], ['no']*6+['yes']*6)
+
+    def test_second_scroll(self):
+        """The table of PHerc1447 in SPEED.md, void runs too, and the median, range and sums of the text, from runs1447.tsv."""
+        page, said = (HERE.parent/'SPEED.md').read_text(), printed(HERE/'runs1447.tsv')
+        with open(HERE/'runs1447.tsv', newline='') as f:
+            rows = list(csv.DictReader(f, delimiter='\t'))
+        self.assertEqual((len(rows), sum(r['counts'] == 'yes' for r in rows)), (16, 8))
+        self.assertTrue(all(('void' in r['note']) == (r['counts'] == 'no') for r in rows))
+        found = re.findall(r'^\| (w0\d\d_\d)( \(repeat\)|, first try|) \| (ours|theirs) \| slow only \| (yes|no)[^|]*\| (\.\d\d) \| (\d+) s \| (\d+) s \|', page, re.M)
+        self.assertEqual(len(found), 8)
+        for box, which, first, counts, ratio, ours, theirs in found:
+            pair = [r for r in rows if r['pair'] == box and ('repeat' in r['run']) == ('repeat' in which)]
+            self.assertEqual([r['counts'] for r in pair], [counts]*2)
+            self.assertEqual(pair[0]['program'], dict(ours='inkroute', theirs='vesuvius-ink3d')[first])
+            a, b = sorted(pair, key=lambda r: r['program'])
+            self.assertEqual((times.up(times.steady(a)/times.steady(b)), f'{times.whole(a):.0f}', f'{times.whole(b):.0f}'), (ratio, ours, theirs))
+        counted = sorted(q[4] for q in found if q[3] == 'yes')
+        middle, sums = re.search('median of the pairs.*', said)[0].split()[-2], re.search('all pairs together.*', said)[0].split()[-2:]
+        for text in (page,):
+            self.assertIn('{} of theirs (median; {} to {}), and {} against {} seconds from start to exit on 4 of 6 boxes'.format(middle, counted[0], counted[-1], *sums), text)
+
+    def test_second_scroll_without_the_pair_beside_another_program(self):
+        """The paragraph on w058_2 in SPEED.md, from runs1447.tsv."""
+        page = (HERE.parent/'SPEED.md').read_text()
+        with open(HERE/'runs1447.tsv', newline='') as f:
+            found = times.pairs(csv.DictReader(f, delimiter='\t'))
+        a, b = found.pop('w058_2')
+        self.assertIn('all through the pair', a['note'])
+        loops, slower = sorted(int(q['loop_seconds']) for _, q in found.values()), sorted(times.steady(a)/times.steady(q) for q, _ in found.values())
+        self.assertEqual({q['crops_read'] for _, q in [*found.values(), (a, b)]}, {'75'})
+        self.assertIn(f'theirs spent {b["loop_seconds"]} seconds in its crop loop there, against {loops[0]} to {loops[-1]} on the other three boxes that count, each time for 75 crops '
+                      f'({100*int(b["loop_seconds"])/loops[-1]-100:.0f} to {100*int(b["loop_seconds"])/loops[0]-100:.0f}% longer), while ours took {100*slower[0]-100:.0f} to {100*slower[-1]-100:.0f}% longer for each crop. The {times.up(times.steady(a)/times.steady(b))} is from this pair.', page)
+        ratios = sorted(times.steady(p)/times.steady(q) for p, q in found.values())
+        low, middle, high = map(times.up, ratios)
+        sums = [f'{sum(times.whole(p[k]) for p in found.values()):,.0f}' for k in (0, 1)]
+        self.assertIn(f'Without it the ratios are {low} to {high}, the median stays {middle}, and the whole runs are {sums[0]} against {sums[1]} seconds, just over one half.', page)
+        self.assertIn('tilted in our favour', page)
+
+    def test_second_scroll_without_the_box_below_chance(self):
+        """The plain means of the boxes and the boxes on which ours is lower, from the table of SPEED.md."""
+        page = (HERE.parent/'SPEED.md').read_text()
+        boxes = {k: (float(a), float(b)) for k, a, b in re.findall(r'^\| (w0\d\d_\d)[^|]*\|.*\| (\.\d{4}) \| (\.\d{4}) \|$', page, re.M)}
+        self.assertEqual(len(boxes), 6)
+        self.assertLess(boxes['w060_2'][1], .5)
+        means = [f'{sum(v[k] for v in part)/len(part):.4f}'[1:] for part in (list(boxes.values()), [v for q, v in boxes.items() if q != 'w060_2']) for k in (0, 1)]
+        self.assertIn('it is {} with ours and {} with theirs, but {} and {} without w060_2'.format(*means), page)
+        said = {k: '{:.4f} against {:.4f}'.format(*v).replace('0.', '.') for k, v in boxes.items()}
+        self.assertIn('without w060_2. Then theirs is ahead.', page)
+        self.assertEqual([k for k, (a, b) in boxes.items() if a < b], ['w060_1', 'w058_1'])
+        self.assertIn(f'On two boxes ours is clearly lower: w058_1 ({said["w058_1"]}) and w060_1 ({said["w060_1"]}).', page)
 
     def test_auc_by_sheet_and_box(self):
         """auc.tsv: the figures of the page, and each sheet as large as its boxes together."""

@@ -86,6 +86,19 @@ class WholeWay(unittest.TestCase):
                 self.go(*more, **how)
         self.assertEqual(self.s.seen, [])
 
+    def test_without_a_card_nothing_is_downloaded(self):
+        words = 'no usable graphics card was found, and nothing was downloaded.*nvidia-smi shows CUDA 13.0 or higher.*virtual environment.*Without a card, run again with --device cpu.*not tried on a real box'
+        with mock.patch.dict(sys.modules, torch=None), self.assertRaisesRegex(SystemExit, words):      # torch is missing or broken
+            self.go('--go', '--device', 'cuda')
+        with mock.patch('torch.cuda.is_available', return_value=False):    # no card, or a driver too old for torch
+            with self.assertRaisesRegex(SystemExit, words):
+                self.go('--go', '--device', 'cuda')
+            self.assertEqual(self.s.seen, [])
+            self.assertFalse((self.d/'new').exists())
+            code, said = self.go('--device', 'cuda')                       # the size alone needs no card
+            self.assertEqual(code, 0)
+            self.assertIn('TO DOWNLOAD: 56.6 MB in 27 blocks', said)
+
     def test_a_copy_that_stops_is_not_read(self):
         self.s.fault = {('GET', '0/1/1/1'): (503, 99)}
         with self.assertRaisesRegex(SystemExit, 'Nothing was taken as empty'):

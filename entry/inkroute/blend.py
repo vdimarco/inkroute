@@ -33,6 +33,12 @@ def corners(grids, shape, edge, box, inside=False):
     return sorted(out)
 
 
+def fits(grids, shape, edge, box):
+    """Is there a crop on the grids that lies wholly in the box?"""
+    return any(all(((at := np.arange(int(g['origin'][i]), shape[i], int(g['step'][i]))) >= box[2*i])[at+edge <= box[2*i+1]].any() for i in range(3))
+               for g in grids)
+
+
 def touched(corner, edge, chunk):
     """Blocks of the output that a crop reaches."""
     a = [range(c//chunk, (c+edge-1)//chunk+1) for c in corner]

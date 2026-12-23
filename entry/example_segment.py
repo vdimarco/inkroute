@@ -2,10 +2,10 @@
 
 It follows one turn of the rolled sheet, in the community's tifxyz format: x.tif, y.tif and z.tif hold the place of every grid point in voxels, meta.json
 the number of grid points for one voxel. Rows run along the scroll (z), columns around it. One corner has no points, as in real segments."""
+import argparse
 import json
 from pathlib import Path
 import struct
-import sys
 
 import numpy as np
 
@@ -35,7 +35,10 @@ def write(folder, p, scale):
 
 
 if __name__ == '__main__':
-    if Path(sys.argv[1]).exists():
-        raise SystemExit(f'STOP: {sys.argv[1]} exists')
-    write(sys.argv[1], points(), (SCALE, SCALE))
-    print(sys.argv[1], 'grid', points().shape[:2])
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('folder', help='the folder to write, for example example.tifxyz; it must not exist yet')
+    folder = p.parse_args().folder
+    if Path(folder).exists():
+        raise SystemExit(f'STOP: {folder} exists')
+    write(folder, points(), (SCALE, SCALE))
+    print(folder, 'grid', points().shape[:2])

@@ -1,0 +1,17 @@
+run	set	pair	program	box	begin	seconds	loop_seconds	crops_read	cores	counts	note
+w058_0-ours	PHerc1447	w058_0	inkroute	13311 13756 2412 2625 3020 3478	06:15:53	351.02	348.6	320	8 slow	yes	-
+w058_0-theirs	PHerc1447	w058_0	vesuvius-ink3d	13311 13756 2412 2625 3020 3478	06:21:44	654.62	645	75	8 slow	yes	-
+w060_0-theirs	PHerc1447	w060_0	vesuvius-ink3d	13226 13668 2388 2615 3031 3491	06:32:40	645.72	638	75	8 slow	yes	-
+w060_0-ours	PHerc1447	w060_0	inkroute	13226 13668 2388 2615 3031 3491	06:43:25	340.29	337.4	320	8 slow	yes	-
+w060_1-ours	PHerc1447	w060_1	inkroute	13123 13530 2422 2633 3437 3904	06:49:06	288.96	287.0	280	8 slow	yes	one short visit in the pair
+w060_1-theirs	PHerc1447	w060_1	vesuvius-ink3d	13123 13530 2422 2633 3437 3904	06:53:55	649.48	640	75	8 slow	yes	one short visit in the pair
+w058_1-try1-theirs	PHerc1447	w058_1	vesuvius-ink3d	13127 13440 2506 2664 3527 3979	07:04:45	520.89	512	60	8 slow	no	first try, void: a desktop program came onto the card
+w058_1-try1-ours	PHerc1447	w058_1	inkroute	13127 13440 2506 2664 3527 3979	07:13:26	255.87	253.2	240	8 slow	no	first try, void: a desktop program came onto the card
+w058_2-ours	PHerc1447	w058_2	inkroute	13388 13804 2344 2595 3537 4002	07:17:42	380.87	378.8	336	8 slow	yes	a desktop program on the card all through the pair
+w058_2-theirs	PHerc1447	w058_2	vesuvius-ink3d	13388 13804 2344 2595 3537 4002	07:24:02	867.64	860	75	8 slow	yes	a desktop program on the card all through the pair
+w060_2-try1-theirs	PHerc1447	w060_2	vesuvius-ink3d	13490 13921 2300 2484 3562 4017	07:38:30	928.32	919	75	8 slow	no	first try, void: a desktop program left the card, and 13 short visits
+w060_2-try1-ours	PHerc1447	w060_2	inkroute	13490 13921 2300 2484 3562 4017	07:53:59	370.43	367.5	320	8 slow	no	first try, void: a desktop program left the card, and 13 short visits
+w058_1-repeat-theirs	PHerc1447	w058_1	vesuvius-ink3d	13127 13440 2506 2664 3527 3979	08:10:07	694.46	684	60	8 slow	no	repeat, void: four short visits
+w058_1-repeat-ours	PHerc1447	w058_1	inkroute	13127 13440 2506 2664 3527 3979	08:21:42	265.55	261.8	240	8 slow	no	repeat, void: four short visits
+w060_2-repeat-theirs	PHerc1447	w060_2	vesuvius-ink3d	13490 13921 2300 2484 3562 4017	08:26:07	865.26	855	75	8 slow	no	repeat, void: a desktop program came onto the card, and four short visits
+w060_2-repeat-ours	PHerc1447	w060_2	inkroute	13490 13921 2300 2484 3562 4017	08:40:33	380.06	377.4	320	8 slow	no	repeat, void: a desktop program came onto the card, and four short visits

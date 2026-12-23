@@ -1,4 +1,4 @@
-"""The accuracy table of our front page, from your own run:     python score_points.py POINTS.npz INK.zarr [INK.zarr ...]
+"""The accuracy table of SPEED.md, from your own run:     python score_points.py POINTS.npz INK.zarr [INK.zarr ...]
 
 POINTS.npz is the points file of the public benchmark in vesuvius-ink3d (github.com/yuichi916/vesuvius-ink3d, MIT, commit 770107e). Their command
 `python benchmark.py points benchmark` makes it from the public meshes and ink labels of PHerc0841. It is not in this package.
@@ -65,7 +65,7 @@ def figure(x):
 
 
 def main(argv=None):
-    a = argparse.ArgumentParser(description='The accuracy table of our front page, from the points file of a public benchmark and volumes written by inkroute.')
+    a = argparse.ArgumentParser(description='The accuracy table of SPEED.md, from the points file of a public benchmark and volumes written by inkroute.')
     a.add_argument('points', type=Path, help='points.npz, made by benchmark.py of vesuvius-ink3d')
     a.add_argument('ink', nargs='+', help='folders written by inkroute, one for each box of the benchmark')
     a = a.parse_args(argv)
@@ -108,8 +108,8 @@ def main(argv=None):
     for r in rows:
         print(f'{r[0]:<40}{r[1]:>18}{r[2]:>8}')
     if not whole:
-        print('\nNOT WHOLE: some points were not read, or a sheet has points of one kind only. A figure for part of a sheet cannot be compared with our\n'
-              'front page, and no mean is given.')
+        print('\nNOT WHOLE: some points were not read, or a sheet has points of one kind only. A figure for part of a sheet cannot be compared with\n'
+              'SPEED.md, and no mean is given.')
     print(MEANING)
     return 0 if whole else 1
 

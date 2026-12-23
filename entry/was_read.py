@@ -45,6 +45,34 @@ class Crops:
         return self.known[corner]
 
 
+def crop_check(said, towers):
+    """The finished.jsonl record to check crop counts against, or None.
+
+    One run in one go on one tower, or exactly that plus a second run that
+    read 0 crops (the same command run again after it had finished). No
+    other shape is accepted.
+    """
+    if towers != 1 or not said or said[0].get('went_on') is not False or said[0].get('part') != '1/1':
+        return None
+    if len(said) == 1:
+        return said[0]
+    if (len(said) == 2 and said[1].get('read') == 0 and said[1].get('went_on') is True
+            and said[1].get('part') == '1/1'):
+        return said[0]
+    return None
+
+
+def done(f):
+    """The DONE lines of the run. One that was cut off, by a full disk or a power cut, is left out, and that is told."""
+    said = []
+    for q in f.read_text().splitlines() if f.is_file() else []:
+        try:
+            said.append(json.loads(q))
+        except ValueError:
+            print(f'NOTE: a line of {f} is cut off and is left out here.')
+    return said
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('ink', help='folder written by inkroute')
@@ -95,15 +123,16 @@ def main(argv=None):
     print(f'WROTE {a.mask}: {MEANING}')
     print(f'Of the {sums.sum():,} voxels asked for: {sums[NOT_READ]/sums.sum():.1%} not read, {sums[NOTHING_IN_THE_SCAN]/sums.sum():.1%} read where the scan holds 0, '
           f'{sums[READ]/sums.sum():.1%} read; of these last, {zeros/max(sums[READ], 1):.1%} have the score 0.')
-    said = [json.loads(q) for q in (Path(a.ink)/'finished.jsonl').read_text().splitlines()] if (Path(a.ink)/'finished.jsonl').is_file() else []
+    said = done(Path(a.ink)/'finished.jsonl')
     towers = np.prod([-(-((box[2*i+1]-1)//C+1-box[2*i]//C)//run['tower']) for i in (1, 2)])
-    if len(said) == 1 and towers == 1 and not said[0]['went_on'] and said[0]['part'] == '1/1':
-        silent = len(used)-said[0]['read']
+    checked = crop_check(said, towers)
+    if checked is not None:
+        silent = len(used)-checked['read']
         if silent < 0:
-            raise SystemExit(f'STOP: the run read {said[0]["read"]} crops, and in this scan only {len(used)} hold enough to be read. It is not the scan of that run, '
+            raise SystemExit(f'STOP: the run read {checked['read']} crops, and in this scan only {len(used)} hold enough to be read. It is not the scan of that run, '
                              f'or its copy has changed since. Do not use {a.mask}; delete it.')
-        print(f'CHECKED: the run read {said[0]["read"]} crops, and so says this mask.' if not silent else
-              f'NOTE: this mask counts {len(used)} crops as read and the run {said[0]["read"]}. In a crop where no sheet is found the run gives no answer; '
+        print(f'CHECKED: the run read {checked['read']} crops, and so says this mask.' if not silent else
+              f'NOTE: this mask counts {len(used)} crops as read and the run {checked['read']}. In a crop where no sheet is found the run gives no answer; '
               'the mask cannot see that and calls it read.')
     else:
         print('NOT CHECKED against the number of crops in finished.jsonl: that is only possible for a run in one go, on one tower.')

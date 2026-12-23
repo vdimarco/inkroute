@@ -1,9 +1,13 @@
 """python -m inkroute VOLUME OUT --weights reader-v3.pth [--z0 A --z1 B]          (python -m inkroute --help)"""
 import argparse
+import builtins
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+import errno
+import functools
 import hashlib
 import json
+import os
 from pathlib import Path
 import signal
 import sys
@@ -13,6 +17,17 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 CHUNK, TOWER = 88, 24                                                      # voxels of an output block; blocks on a side of one tower
+
+
+def print(*what, file=None, **how):
+    """As the usual print. But a log that cannot be written, on a full disk or a closed pipe, is no fault of a crop or of the output: told once, and on."""
+    name = 'stderr' if file is sys.stderr else 'stdout'
+    try:
+        builtins.print(*what, file=getattr(sys, name), **how)
+    except OSError as e:
+        setattr(sys, name, open(os.devnull, 'w'))                          # else Python tries once more at the end, and the exit code becomes 120
+        if name == 'stdout':
+            print(f'NOTE: stdout cannot be written: {e}. The run goes on without this log; its DONE line is also in OUT/finished.jsonl.', file=sys.stderr, flush=True)
 
 
 def arguments(argv=None):
@@ -73,7 +88,7 @@ def same_run(out, want):
         if other:
             raise SystemExit(f'STOP: {out} was begun with another {", ".join(other)}. Choose a new folder.')
         return True
-    if out.exists() and any(out.iterdir()):
+    if out.exists() and not all(p.match('.run.json.*.part') for p in out.iterdir()):                       # such a part is left by a kill in the first write
         raise SystemExit(f'STOP: {out} is not empty and holds no run of this program')
     return False
 
@@ -85,6 +100,27 @@ def towers(box, part):
         raise SystemExit(f'STOP: no such part: {part}')
     (y0, y1), (x0, x1) = ((box[k]//CHUNK, (box[k+1]-1)//CHUNK+1) for k in (2, 4))
     return [(y, min(y+TOWER, y1), x, min(x+TOWER, x1)) for y in range(y0, y1, TOWER) for x in range(x0, x1, TOWER)][i-1::n]
+
+
+def unwritable(e):
+    """The disk, not a crop: every tower would fail the same way."""
+    print(f'STOP: the output cannot be written: {e}. No crop is at fault. Free space, repair the disk or check the rights of the folder, then run the same command '
+          'again; every finished layer is kept.', file=sys.stderr, flush=True)
+    return 5
+
+
+def full_disk_is_5(run):
+    """The same answer to a full disk before the first tower and after the last one."""
+    @functools.wraps(run)
+    def guarded(argv=None):
+        from . import volume
+        try:
+            return run(argv)
+        except OSError as e:
+            if isinstance(e, volume.Unwritable) or e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EROFS):     # these three only come from writing
+                return unwritable(e)
+            raise
+    return guarded
 
 
 class Stop:
@@ -132,11 +168,17 @@ def main(argv=None):
     pin = json.loads((HERE.parent/'weights.json').read_text())
     route.check(s)
     scan = volume.Scan(a.volume, a.level, a.missing, int(a.cache_gb*(1 << 30)))
+    if scan.closed:
+        print('NOTE: this volume packs its blocks in shards in a way that this program cannot look into. Blocks left out inside a shard are read as empty and '
+              'cannot be counted.', file=sys.stderr, flush=True)
     um, pitch_from = volume.pitch(scan, a.voxel_um)
     route.allowed((s['edge'],)*3, um)                                      # refuses the whole run if a crop were over 2.5 mm
     if not 7.5 <= um <= 10:
         print(f'WARNING: the reader was made for scans of 8 to 9 um; this one has {um}', file=sys.stderr)
     box, out = box_of(a, scan.shape), Path(a.out)
+    if a.inside and not blend.fits(s['grids'], scan.shape, s['edge'], box):
+        raise SystemExit(f'STOP: --inside: no crop of {s["edge"]} voxels a side lies wholly inside the range {box} (z, y, x), so nothing would be read. '
+                         'Take at least 351 voxels a side, or leave out --inside.')
     want = dict(cudnn_deterministic=False, tf32_convolutions=True, tf32_matmul=False, missing=a.missing, volume=scan.path, level=scan.level, shape=list(scan.shape), micrometres=um, pitch_from=pitch_from, box=box, inside=a.inside, settings=s, weights=pin['sha256'], code=code(),
                 chunk=CHUNK, tower=TOWER)
     begun = same_run(out, want)
@@ -166,10 +208,8 @@ def main(argv=None):
         for t in towers(box, a.part):
             try:
                 finished = tower(t, w)
-            except volume.Unwritable as e:                                 # the disk, not a crop: every tower would fail the same way
-                print(f'STOP: the output cannot be written: {e}. No crop is at fault. Free space or repair the disk, then run the same command '
-                      'again; every finished layer is kept.', file=sys.stderr, flush=True)
-                return 5
+            except volume.Unwritable as e:
+                return unwritable(e)
             except Exception as e:                                         # one crop that cannot be read or answered: note it, go on with the next tower
                 failed.append(dict(tower=f'{t[0]}-{t[2]}', crop=w.now, error=f'{type(e).__name__}: {e}'))
                 print(f'FAILED: tower {t[0]}-{t[2]}, the crop at z, y, x = {w.now}: {type(e).__name__}: {e}. Going on with the next tower.',
@@ -183,7 +223,18 @@ def main(argv=None):
               'Every finished layer is kept. Run the same command again to try them again; finished towers are skipped. A crop that fails every time: '
               'report the crop and the message. Out of card memory: run again with --streams 1.', sep='\n', file=sys.stderr, flush=True)
         return 4
-    took = time.time()-t0
+    nothing = not (out/'crops_read').exists()                              # no crop gave an answer, in no start and no part
+    if nothing and a.part == '1/1' and box == [v for n in scan.shape for v in (0, n)]:
+        look = volume.Scan(a.volume, a.level, a.missing, 0)                # a whole scan. Truly empty, or too little in every crop?
+        if any(look.there(k) and look.block(k).any() for k in np.ndindex(*(-(-n//c) for n, c in zip(look.shape, look.chunks)))):
+            print(f'STOP: nothing of this scan was read, although it is not empty. In every crop of {s["edge"]} voxels a side fewer than '
+                  f'{s["least_known"]:.0%} of the voxels are above 0, or no sheet was found. The output holds only 0, and here 0 means "not read", '
+                  'not "no ink". A scan this small or this empty is not for this program.', file=sys.stderr, flush=True)
+            return 6
+    took, log = time.time()-t0, out/'finished.jsonl'
+    if log.is_file() and log.read_bytes()[-1:] not in (b'', b'\n'):        # a line cut off by a full disk: it stays, alone on its line
+        with log.open('a') as f:
+            f.write('\n')
     rec = dict(part=a.part, streams=a.streams, went_on=begun, seconds=round(took, 1), **w.count, seconds_a_crop_read=round(took/max(w.count['read'], 1), 3), blocks_of_the_scan_read=scan.blocks_read, blocks_taken_as_empty=len(scan.absent), **{k: round(x, 2) for k, x in w.spent.items()})
     if a.profile:
         rec['stages'] = {k: round(x, 2) for k, x in clock.sum.items()}
@@ -196,6 +247,12 @@ def main(argv=None):
         print(f'NOTE: {len(scan.absent)} blocks of the scan were not in the volume and were taken as empty (--missing fill), in this start of the run. '
               'The organisers\' volumes leave out empty blocks, so a high count is normal there. Check a copy against the source\'s listing before the first '
               'start.', file=sys.stderr, flush=True)
+    if nothing:
+        print('NOTE: no crop was read, and the output holds no score. Its 0 means "not read", not "no ink". That is right where the range, or this '
+              '--part of it, holds next to nothing of the scan; otherwise check the range and the copy.', file=sys.stderr, flush=True)
+    elif not any(out.glob('0/*/*/[0-9]*')):
+        print('NOTE: crops were read, but the output holds no score above 0. Either no ink was found, or files of the output are gone: a restart does not '
+              'check them.', file=sys.stderr, flush=True)
     return 0
 
 
@@ -207,7 +264,9 @@ def tower(t, w):
     first, last = box[0]//CHUNK, (box[1]-1)//CHUNK
     if mark.exists():
         try:
-            first = int(mark.read_text())+1
+            n = int(mark.read_text())
+            if first <= n <= last:                                         # any other number was written by no run of this range: no mark
+                first = n+1
         except ValueError:                                                 # empty or damaged, as after a power cut: no mark
             pass
     if first > last:
@@ -273,7 +332,10 @@ def tower(t, w):
         c, job = busy.popleft()
         w.now = c
         part = job.result()
-        w.count['read'] += part is not None
+        if part is not None:
+            if not w.count['read']:                                        # before any layer with this crop is marked: a later start must know
+                w.ink.put(w.out/'crops_read', b'At least one crop of the scan was read, in this start or in an earlier one.\n')
+            w.count['read'] += 1
         t3 = time.perf_counter()
         feed()
         for k, total, offsets in B.add(c, part):
@@ -288,6 +350,9 @@ def tower(t, w):
             print(f'tower {t[0]}-{t[2]}: crop {w.count["crops"]}, z {c[0]}, read {w.count["read"]}', flush=True)
     settle()
     return True
+
+
+main = full_disk_is_5(main)
 
 
 if __name__ == '__main__':

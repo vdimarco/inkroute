@@ -1,5 +1,6 @@
 """The scan as blocks of a Zarr array, and the ink written as another one of the same shape."""
 from collections import OrderedDict
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -46,6 +47,13 @@ class Scan:
         self.shape, self.chunks = self.array.shape, self.array.chunks
         self.most, self.kept, self.held, self.lock = keep, OrderedDict(), 0, threading.Lock()
         self.blocks_read, self.absent = 0, set()                         # blocks read; blocks not in the volume, taken as empty with --missing fill
+        self.fill, self.shards = int(self.array.fill_value or 0), self.array.shards
+        self.closed = self.closed_shards()
+        if self.closed and (self.fill or missing == 'error'):
+            raise SystemExit(f'STOP: {self.path}/{self.level} packs its blocks in shards in a way that this program cannot look into (another index table than '
+                             'the usual one, shards inside shards, or shards packed once more). A block left out inside a shard would not be noticed'
+                             +(f' and would be read as papyrus of the value {self.fill} (fill_value).' if self.fill else ', and --missing error asks for that.')
+                             +' Store the volume in the usual way first.')
 
     def attributes(self):
         import zarr
@@ -61,10 +69,47 @@ class Scan:
         root = Path(self.path)/self.level
         return (root/'.zarray').is_file() or (root/'zarr.json').is_file()
 
+    def name(self, k):
+        """The file that holds block k, or its shard, as the volume's own description names it. Zarr reads no other."""
+        return self.array.metadata.encode_chunk_key(tuple(i*c//n for i, c, n in zip(k, self.chunks, self.shards)) if self.shards else tuple(k))
+
     def there(self, k):
-        """Is this block on the local disk? The ways of naming blocks of Zarr 2 and 3."""
-        root = Path(self.path)/self.level
-        return any((root/n).is_file() for n in ('/'.join(map(str, k)), '.'.join(map(str, k)), 'c/'+'/'.join(map(str, k))))
+        """Is this block on the local disk? In a closed shard nobody can tell; there only a shard that is lost as a whole is noticed."""
+        f = Path(self.path)/self.level/self.name(k)
+        return f.is_file() and (not self.shards or self.closed or self.in_shard(f, k))
+
+    def closed_shards(self):
+        """Are there shards that in_shard cannot look into?"""
+        codecs = self.array.metadata.to_dict().get('codecs', ())           # Zarr 2 has no such list, and no shards
+        how = codecs[0].get('configuration', {}) if codecs else {}
+        table = how.get('index_codecs', ())
+        usual = self.shards and [c['name'] for c in table] == ['bytes', 'crc32c'] and table[0].get('configuration', {}).get('endian') == 'little'
+        return json.dumps(codecs, default=str).count('"sharding_indexed"') > bool(usual)
+
+    def in_shard(self, f, k):
+        """Is block k in this shard? The shard's own table says so: two numbers of 8 bytes a block, all bits set for one that was left out."""
+        per = [n//c for n, c in zip(self.shards, self.chunks)]
+        size = 16*int(np.prod(per))+4                                      # and a checksum of 4 bytes
+        with open(f, 'rb') as g:
+            g.seek(*((0, 0) if self.array.metadata.to_dict()['codecs'][0]['configuration']['index_location'] == 'start' else (-size, 2)))
+            table = np.frombuffer(g.read(size-4), '<u8').reshape(*per, 2)
+        return bool((table[tuple(i % n for i, n in zip(k, per))] != 2**64-1).any())
+
+    def left_out(self, k):
+        """Block k is not there. May it be taken as empty? Stops if its file lies under another name, or if Zarr would read something else than 0."""
+        name, root = self.name(k), Path(self.path)/self.level
+        i = re.findall(r'\d+', name)
+        other = [n for n in ('/'.join(i), '.'.join(i), '/'.join(['c', *i]), '.'.join(['c', *i])) if n != name and (root/n).is_file()]
+        if other and not (root/name).is_file():
+            raise Lost(f'STOP: block {k} of {root} should be in the file {name}, by the volume\'s own description. That file is not there, but {other[0]} is. '
+                       'Zarr does not read it, and the block would be taken as empty. Rename the files, or correct the description (dimension_separator in '
+                       '.zarray, chunk_key_encoding in zarr.json). Then run the same command again.')
+        if self.missing == 'error':
+            raise Missing(f'Block {k} of {root} is not on this disk (file {name}). It is not taken as empty.')
+        if self.fill:
+            raise Lost(f'STOP: block {k} of {root} is not stored (file {name}), and the volume\'s description gives such a block the value {self.fill} '
+                       f'(fill_value). Here only 0 is empty: {self.fill} would be read as papyrus. If the block was lost, complete the copy. If it is '
+                       'empty, set fill_value to 0 in the copy\'s description. Then run the same command again.')
 
     def block(self, k):
         with self.lock:
@@ -75,11 +120,9 @@ class Scan:
             if not self.described():
                 raise Lost(f'STOP: {self.path}/{self.level} is gone: its own description is no longer there. The disk may have been unmounted or the '
                            'volume moved. Nothing more is read or written; put the volume back and run the same command again.')
-            if self.missing == 'fill':
-                with self.lock:
-                    self.absent.add(k)
-            else:
-                raise Missing(f'Block {k} of {self.path}/{self.level} is not on this disk. It is not taken as empty.')
+            self.left_out(k)
+            with self.lock:
+                self.absent.add(k)
         a = np.asarray(self.array[tuple(slice(i*c, min((i+1)*c, n)) for i, c, n in zip(k, self.chunks, self.shape))])
         with self.lock:
             self.blocks_read += 1
@@ -218,7 +261,8 @@ class Ink:
                 os.fsync(f.fileno())
             os.replace(part, path)
         except OSError as e:
-            part.unlink(missing_ok=True)
+            with contextlib.suppress(OSError):                             # a disk that has just turned read-only: the first error is the one to tell
+                part.unlink(missing_ok=True)
             raise Unwritable(e.errno, f'{path}: {e.strerror or e}') from e
 
     def block(self, k, a):
