@@ -1,0 +1,30 @@
+run	set	pair	program	box	begin	seconds	loop_seconds	crops_read	cores	counts	note
+warm-ours	warm-up	-	inkroute	warm	06:03:55	110.9	107.6	80	8 slow	no	-
+warm-theirs	warm-up	-	vesuvius-ink3d	warm	06:05:51	112.0	102	8	8 slow	no	-
+t1-ours	first	1	inkroute	0_0	06:07:48	1008.9	1005.1	800	8 slow	no	void: a game started
+t1-theirs	first	1	vesuvius-ink3d	0_0	06:24:44	2090.1	2079	180	8 slow	no	void: a game started; beside a game for all or part of the run
+t2-theirs	first	2	vesuvius-ink3d	0_0	06:59:39	2252.1	2240	180	8 slow	yes	beside a game for all or part of the run
+t2-ours	first	2	inkroute	0_0	07:37:18	1176.6	1172.0	800	8 slow	yes	beside a game for all or part of the run
+t3-ours	first	3	inkroute	0_0	07:57:01	1135.2	1131.1	800	8 slow	yes	beside a game for all or part of the run
+t3-theirs	first	3	vesuvius-ink3d	0_0	08:16:01	1969.1	1957	180	8 slow	yes	beside a game for all or part of the run
+0_1-theirs	other boxes	0_1	vesuvius-ink3d	0_1	08:48:56	1607.3	1595	150	8 slow	no	beside a game for all or part of the run
+0_1-ours	other boxes	0_1	inkroute	0_1	09:15:49	926.2	922.3	704	8 slow	no	-
+0_2-ours	other boxes	0_2	inkroute	0_2	09:31:22	934.3	930.2	720	8 slow	no	-
+0_2-theirs	other boxes	0_2	vesuvius-ink3d	0_2	09:47:03	1508.6	1498	150	8 slow	no	-
+1_0-theirs	other boxes	1_0	vesuvius-ink3d	1_0	10:12:16	1472.8	1461	150	8 slow	no	-
+1_0-ours	other boxes	1_0	inkroute	1_0	10:36:54	924.1	919.6	640	8 slow	no	beside a game for all or part of the run
+1_1-ours	other boxes	1_1	inkroute	1_1	10:52:25	827.9	823.4	576	8 slow	no	beside a game for all or part of the run
+1_1-theirs	other boxes	1_1	vesuvius-ink3d	1_1	11:06:20	1714.4	1700	150	8 slow	no	beside a game for all or part of the run
+2_0-theirs	other boxes	2_0	vesuvius-ink3d	2_0	11:35:00	1851.9	1841	180	8 slow	no	-
+s1-ours	second	1	inkroute	0_0	12:07:33	815.6	811.9	800	3 fast, 5 slow	no	void: four short visits
+s1-theirs	second	1	vesuvius-ink3d	0_0	12:21:15	1925.2	1914	180	3 fast, 5 slow	no	void: four short visits
+s2-theirs	second	2	vesuvius-ink3d	0_0	12:53:25	1748.5	1740	180	3 fast, 5 slow	yes	-
+s2-ours	second	2	inkroute	0_0	13:22:39	615.0	611.8	800	3 fast, 5 slow	yes	-
+s3-ours	second	3	inkroute	0_0	13:32:59	610.0	607.2	800	3 fast, 5 slow	yes	-
+s3-theirs	second	3	vesuvius-ink3d	0_0	13:43:13	1653.8	1646	180	3 fast, 5 slow	yes	-
+u1-ours	second	1	inkroute	0_0	14:10:52	997.2	993.5	800	8 slow	yes	-
+u1-theirs	second	1	vesuvius-ink3d	0_0	14:27:34	1731.6	1721	180	8 slow	yes	-
+r1-ours	first	1	inkroute	0_0	14:56:29	639.3	636.6	800	3 fast, 5 slow	yes	-
+r1-theirs	first	1	vesuvius-ink3d	0_0	15:07:11	1648.9	1642	180	3 fast, 5 slow	yes	-
+2_0-ours	other boxes	2_0	inkroute	2_0	15:34:43	695.3	692.0	567	8 slow	no	-
+extra-streams3	three streams	-	inkroute	0_0	15:46:22	670.7	667.2	800	8 slow	no	-

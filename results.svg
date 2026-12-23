@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 332" width="890" height="332" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"><title>inkroute beside vesuvius-ink3d on PHerc0841</title><desc>Run 1, slow cores only: 997 against 1,732 seconds; Run 2, some fast cores: 615 against 1,748 seconds; Run 3, some fast cores: 610 against 1,654 seconds; Sheet w00: AUC .8690 against .8777; Sheet ag896: AUC .8540 against .8715; Sheet ag405: AUC .8373 against .7538; Mean of the three: AUC .8534 against .8343</desc><rect width="890" height="332" rx="6" fill="#ffffff"/>
+<text x="24" y="30" font-size="16" fill="#191919" text-anchor="start" font-weight="600">inkroute beside vesuvius-ink3d: same reader, same card, one scroll (PHerc0841)</text>
+<rect x="24" y="43" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="42" y="54" font-size="13" fill="#191919" text-anchor="start" font-weight="400">inkroute</text>
+<rect x="112" y="43" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="130" y="54" font-size="13" fill="#191919" text-anchor="start" font-weight="400">vesuvius-ink3d</text>
+<text x="24" y="88" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Seconds for a box of 5.8 x 4.5 x 5.4 mm (shorter is better)</text>
+<line x1="170.0" y1="100" x2="170.0" y2="262" stroke="#e4e4e4"/>
+<text x="170.0" y="278" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="265.0" y1="100" x2="265.0" y2="262" stroke="#e4e4e4"/>
+<text x="265.0" y="278" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1,000</text>
+<line x1="360.0" y1="100" x2="360.0" y2="262" stroke="#e4e4e4"/>
+<text x="360.0" y="278" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2,000</text>
+<text x="24" y="130" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Run 1, slow cores only</text>
+<path d="M170 108h90.715q4 0 4 4v8q0 4 -4 4h-90.715z" fill="#257de0"/>
+<text x="270.71500000000003" y="120" font-size="12" fill="#191919" text-anchor="start" font-weight="400">997</text>
+<path d="M170 126h160.54q4 0 4 4v8q0 4 -4 4h-160.54z" fill="#f47230"/>
+<text x="340.53999999999996" y="138" font-size="12" fill="#191919" text-anchor="start" font-weight="400">1,732</text>
+<text x="24" y="182" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Run 2, some fast cores</text>
+<path d="M170 160h54.425q4 0 4 4v8q0 4 -4 4h-54.425z" fill="#257de0"/>
+<text x="234.425" y="172" font-size="12" fill="#191919" text-anchor="start" font-weight="400">615</text>
+<path d="M170 178h162.06q4 0 4 4v8q0 4 -4 4h-162.06z" fill="#f47230"/>
+<text x="342.06" y="190" font-size="12" fill="#191919" text-anchor="start" font-weight="400">1,748</text>
+<text x="24" y="234" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Run 3, some fast cores</text>
+<path d="M170 212h53.95q4 0 4 4v8q0 4 -4 4h-53.95z" fill="#257de0"/>
+<text x="233.95" y="224" font-size="12" fill="#191919" text-anchor="start" font-weight="400">610</text>
+<path d="M170 230h153.13q4 0 4 4v8q0 4 -4 4h-153.13z" fill="#f47230"/>
+<text x="333.13" y="242" font-size="12" fill="#191919" text-anchor="start" font-weight="400">1,654</text>
+<text x="440" y="88" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Ink against papyrus, AUC (.5 is chance, 1 is perfect)</text>
+<line x1="560.0" y1="112" x2="560.0" y2="262" stroke="#e4e4e4"/>
+<text x="560.0" y="278" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">.5</text>
+<line x1="645.0" y1="112" x2="645.0" y2="262" stroke="#e4e4e4"/>
+<text x="645.0" y="278" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">.75</text>
+<line x1="730.0" y1="112" x2="730.0" y2="262" stroke="#e4e4e4"/>
+<text x="730.0" y="278" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<text x="790" y="106" font-size="11" fill="#666666" text-anchor="end" font-weight="400">inkroute</text>
+<text x="866" y="106" font-size="11" fill="#666666" text-anchor="end" font-weight="400">ink3d</text>
+<text x="440" y="136" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Sheet w00</text>
+<line x1="560" y1="126" x2="685.5" y2="126" stroke="#257de0" stroke-width="2"/>
+<circle cx="685.5" cy="126" r="4.5" fill="#257de0"/>
+<line x1="560" y1="139" x2="688.4" y2="139" stroke="#f47230" stroke-width="2"/>
+<circle cx="688.4" cy="139" r="4.5" fill="#f47230"/>
+<text x="790" y="136" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8690</text>
+<text x="866" y="136" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8777</text>
+<text x="440" y="173" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Sheet ag896</text>
+<line x1="560" y1="163" x2="680.4" y2="163" stroke="#257de0" stroke-width="2"/>
+<circle cx="680.4" cy="163" r="4.5" fill="#257de0"/>
+<line x1="560" y1="176" x2="686.3" y2="176" stroke="#f47230" stroke-width="2"/>
+<circle cx="686.3" cy="176" r="4.5" fill="#f47230"/>
+<text x="790" y="173" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8540</text>
+<text x="866" y="173" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8715</text>
+<text x="440" y="210" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Sheet ag405</text>
+<line x1="560" y1="200" x2="674.7" y2="200" stroke="#257de0" stroke-width="2"/>
+<circle cx="674.7" cy="200" r="4.5" fill="#257de0"/>
+<line x1="560" y1="213" x2="646.3" y2="213" stroke="#f47230" stroke-width="2"/>
+<circle cx="646.3" cy="213" r="4.5" fill="#f47230"/>
+<text x="790" y="210" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8373</text>
+<text x="866" y="210" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.7538</text>
+<text x="440" y="247" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Mean of the three</text>
+<line x1="560" y1="237" x2="680.2" y2="237" stroke="#257de0" stroke-width="2"/>
+<circle cx="680.2" cy="237" r="4.5" fill="#257de0"/>
+<line x1="560" y1="250" x2="673.7" y2="250" stroke="#f47230" stroke-width="2"/>
+<circle cx="673.7" cy="250" r="4.5" fill="#f47230"/>
+<text x="790" y="247" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8534</text>
+<text x="866" y="247" font-size="12" fill="#191919" text-anchor="end" font-weight="400">.8343</text>
+<text x="24" y="302" font-size="11" fill="#666666" text-anchor="start" font-weight="400">The timed box is where our scores are weakest: AUC .7827 against .8333. Ours is lower on two of three sheets; the higher mean rests on ag405.</text>
+<text x="24" y="318" font-size="11" fill="#666666" text-anchor="start" font-weight="400">We had used these labels before, so this is no independent test. vesuvius-ink3d ran at its defaults, with its experimental speed switch off.</text>
+</svg>

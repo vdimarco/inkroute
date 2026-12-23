@@ -2,6 +2,8 @@
 
 The [front page](README.md) gives the result in short. This page holds the rest of the first front page, word for word. What was corrected or added is listed [at the end](#what-changed-on-this-page).
 
+[Evidence](#evidence) · [how the test rules changed](#how-the-test-rules-changed) · [every run](#every-run-and-how-to-repeat-the-test) · [limits](#limits) · [details](#details-of-the-speed-test)
+
 What the program offers:
 
 - **The same settings for every scroll.**
@@ -12,7 +14,7 @@ The ink reader is **Reader V3, by Domenico Russo**. That is his work and not our
 
 ## Evidence
 
-Reading ink from crops without a mesh is not new. The closest public program is [vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d) by ViewsEngineer (GitHub account yuichi916, MIT). It uses the same reader, needs no mesh or centre line, and can also resume and split a job. We ran it as released (commit 770107e) beside ours on one RTX 4090, with the same weights and each program at its defaults. **We compared the two on one scroll only, PHerc0841.**
+Reading ink without a finished mesh is not new. [HerculeX](https://github.com/adambetka2/HerculeX) lays out whole scrolls from the scan; we have not run it. The program most like ours is [vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d) by ViewsEngineer (GitHub account yuichi916, MIT). It uses the same reader, needs no mesh or centre line, and can also resume and split a job. We ran it as released (commit 770107e) beside ours on one RTX 4090, with the same weights and each program at its defaults. **We compared the two on one scroll only, PHerc0841.**
 
 **A check on our use of their program:** their own scorer, on the output we made with it, gives .8343, as they publish. This checks the scores and not the speed.
 
@@ -35,6 +37,8 @@ Reading ink from crops without a mesh is not new. The closest public program is 
 
 **Why [METHOD.md](entry/METHOD.md) gives .8437 and this page .8400** for "greatest within 4 voxels": the older run took the answer of each crop at the points before blending, and it lacked blocks of the scan at the rims; the newer one took the finished 8-bit volume, with all blocks there. We did not find out which part makes the difference.
 
+**With other settings theirs scores higher on these points.** Its [results page](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/RESULTS.md) gives, with the same mean over 3 voxels, .8380 with Reader V4 and .8400 with an earlier sheet tracker, both in patches of 224 pixels, against .8343 for its default. Its author kept the default because it did better on PHerc1447. Against .8400 the lead of our .8534 is .0134 and not .0191. We ran the default only. Our program takes Reader V3 only, not the newer V4 and V5.
+
 **Others on the same points.** These figures are from [villa pull request 2877](https://github.com/ScrollPrize/villa/pull/2877), measured by its author and not by us:
 
 | | AUC, mean of the three sheets |
@@ -47,7 +51,7 @@ Read them with care. The pull request was still open on 22 December 2026. An aut
 
 **Speed.** At the steady rate, our program needed .30 of the time of vesuvius-ink3d for the same volume (second set, median of three pairs; the ratio of the two medians is .29; the single pairs gave .47 on slow processor cores only, and .29 and .30 with some fast cores), while whole runs on the small test box, from start to exit, took 997, 615 and 610 seconds with ours and 1,732, 1,748 and 1,654 with theirs, and on sheet ag896 our AUC is .0175 lower than theirs.
 
-The same, pair by pair, with every ratio rounded up. All of these runs read the same box on sheet w00. **It is also the place where our scores are weakest:** AUC .7827 against .8333 for theirs. The lower AUC on ag896 stands beside every line too. "Cores" are the eight processor cores that a pair could use:
+The same, pair by pair, with every ratio rounded up. All of these runs read the same box on sheet w00. **It is also the place where our scores are weakest:** AUC .7827 against .8333 for theirs. The lower AUC on ag896 stands beside every line too. "Cores" are the eight processor cores that a pair could use. The box has 617 x 478 x 581 voxels (z, y, x) of 9.366 um, or 5.8 x 4.5 x 5.4 mm:
 
 | Pair | Cores | Steady rate, ours over theirs | Whole run, ours | Whole run, theirs |
 |---|---|---:|---:|---:|
@@ -62,9 +66,22 @@ The same, pair by pair, with every ratio rounded up. All of these runs read the 
 
 **By whole runs** instead of the steady rate, ours over theirs is .37 (median of pairs) and .36 (ratio of medians) in the second set, and .53 and .58 in the first. On slow cores only, the second set gave .58 (its pair 1), and on ag896 our AUC is .0175 lower. Under our older rule, which also asked for at most one half by whole runs, the second set would have passed and the first would have failed.
 
+**No pictures here.** We made side-by-side pictures of the scan, our output and theirs on all three sheets. They show ink of PHerc0841, so we publish them only if the Vesuvius Challenge team agrees. We can send them to the team.
+
+### How the test rules changed
+
+We changed the rules twice, and both changes made the test easier to pass. **First,** before any timed run, we took whole-run times out of the rule; the row "The rule" [below](#details-of-the-speed-test) says why, and what the old rule would have given. **Second,** we allowed up to three short visits of other programs to the card in a pair of runs. How that came about:
+
 **Why there are two sets of runs.** Each set has three pairs, one run of each program in a pair. During the first pair of the first set a computer game was started on the same card, and it ran on beside the other two pairs. That pair was tilted in our favour. So we made the rule for void pairs stricter and fixed that a second set, without the game, decides, whatever the first one says. We had seen no score of these runs by then, but we did know the run times of five of the six runs and an estimate of the steady rates of two pairs. That estimate, not checked, put both pairs on the passing side of our rule. The stricter rule at first voided a pair for any other program with 1,000 MiB or more of the card that came or went during it. Then we saw short visits of that kind during other runs. Before the second set and before any score we loosened the rule: it now allows up to three visits under 60 seconds in a pair. By then all run times of the first set stood in our log, except those of its repeated pair 1, which ran later. **Without that change, pairs 2 and 3 of the second set and the repeat of its pair 1 would be void as well, and the set that decides would have no valid pair.** The first set, with its first pair repeated, gave .43 (median of three pairs) and .47 (ratio of the medians) at the steady rate, with whole runs of 639, 1,177 and 1,135 seconds for ours and 1,649, 2,252 and 1,969 for theirs, and with the same lower AUC on ag896. By itself it would have met the speed part of the rule. Void pairs, short visits of other programs and the steady rate are explained in the [details of the speed test](#details-of-the-speed-test).
 
-**No pictures here.** We made side-by-side pictures of the scan, our output and theirs on all three sheets. They show ink of PHerc0841, so we publish them only if the Vesuvius Challenge team agrees. We can send them to the team.
+### Every run, and how to repeat the test
+
+In the folder [speed-test](speed-test):
+
+- **`runs.tsv`:** all 29 timed runs, also the void ones, the warm-up and the other boxes. One run that we stopped after about two minutes is not in it (see "Order" below).
+- **`logs.txt`:** what both programs printed in these runs, theirs with its settings. Only folder names are replaced. The card's readings every 2 seconds are not here.
+- **`times.py`** works out the ratios of this page from `runs.tsv`: `python times.py`.
+- **`pair.sh`** runs one pair of your own with the same two command lines. It is not the script we ran: what only served our computer is left out, and it was tried with stand-ins for both programs only.
 
 ## Limits
 
@@ -90,7 +107,7 @@ The same, pair by pair, with every ratio rounded up. All of these runs read the 
 - **A supplied surface does better.** On one line of PHerc0306B, at the same false alarms, the same reader found 76.5% to 78.9% of the marked ink on a supplied surface at its best settings. Our route found 58.4%.
 - **No whole region has been run.** The largest run on a complete copy had 880 crops, all read. A run of 10,360 crops, 2,375 of them read, used a partial copy (336 of the 5,148 blocks of its box) and tests stopping and going on, not reading.
 - **Where theirs fits better:** it can read a scan from a public web address, and its output tells "no answer" from "no ink". Ours needs a local copy, and 0 can mean no ink, not read, or set aside by the filter.
-- **What theirs has and ours has not:** reading from a public web address; an output that tells "no answer" from "no ink"; the public benchmark that we used here; a test on a 12 GB card; and results on other scrolls, among them a picture of one line of PHerc0172. Its viewer takes points and normals and knows which scores are missing. Our `look.py` takes a tifxyz segment, and inside a block with scores it cannot tell a missing score from a 0.
+- **What theirs has and ours has not:** reading from a public web address; an output that tells "no answer" from "no ink"; the public benchmark that we used here; a test on a 12 GB card; and results on other scrolls, among them a picture of one line of PHerc0172. Its viewer takes points and normals and knows which scores are missing. Our `look.py` takes a tifxyz segment, and inside a block with scores it cannot tell a missing score from a 0. Two programs beside ours narrow this: `read_box.py` copies a box from its web address before reading it, and `was_read.py` writes a second volume that tells "not read" from "read", but not "no ink" from "set aside by the filter".
 - **What ours has and theirs has not:** one output volume in the shape of the scan, with its voxel size, written by all parts of a job together; every package fixed by hash; and a run that goes on with the next tower when one crop fails. We read this in both programs' code and papers and did not test theirs for it.
 
 **Thanks** to Domenico Russo, to ViewsEngineer (GitHub account yuichi916), to DeepakEz for the choice of the benchmark tiles, and to the Vesuvius Challenge team for the scans, meshes, labels and the villa code. These keep their own terms.
@@ -101,11 +118,10 @@ The same, pair by pair, with every ratio rounded up. All of these runs read the 
 |---|---|
 | **Steady rate** | The time in the crop loop for each crop read, divided by the volume that one step adds. It leaves out the start and the rim of the box. Ours is multiplied by 1.174, because on a wide scroll it reads some crops twice |
 | **The rule** | At most one half, for the median of the three pairs and for the ratio of the medians. The limit was set before any timed run. Also before any timed run we took whole-run times out of the rule, because an audit showed that small boxes cost our program more and that the old rule was hard to meet. That change makes the rule easier for us: by the old one the first set would have failed, with .53 and .58 by whole runs. For accuracy, our mean AUC may be at most .01 below theirs. We knew both accuracies on these points roughly before we set that limit, so this part is a check and no blind test |
-| **When a pair is void** | The queue paused a run, or another of our queued jobs held the card. Or another program with 1,000 MiB or more of the card came or went during the pair and stayed 60 seconds or longer. Or there were more than three shorter visits. The part on other programs was added after the game, and at first it voided a pair for any such visit. After we had seen short visits, and before the second set and any score, we loosened it to allow up to three visits under 60 seconds. Without that, pairs 2 and 3 of the second set and the repeat of its pair 1 would be void as well. A void pair is repeated once; if the repeat is void too, there is no verdict |
+| **When a pair is void** | The queue paused a run, or another of our queued jobs held the card. Or another program with 1,000 MiB or more of the card came or went during the pair and stayed 60 seconds or longer. Or there were more than three shorter visits. The part on other programs was added after the game, and at first it voided a pair for any such visit. Then we loosened it; when, why, and what would be void without that stands [above](#how-the-test-rules-changed). A void pair is repeated once; if the repeat is void too, there is no verdict |
 | **Void pairs** | First set, pair 1: the game started during it. Second set, pair 1: four short visits, one more than the rule allows. Each was repeated once, and the repeat counts. No other pair was void |
 | **Order** | The second set ran before the last of the other boxes, by our own choice while the test was going on. For this we stopped one run of our own program on the last box after about two minutes, set its output aside and ran it again from the start. The repeat of pair 1 of the first set came after the second set and its repeat. The rule did not change with the order |
 | **A paused service** | A local language-model server caused two of the four visits in pair 1 of the second set. When we paused the service that called it, that pair had three short visits and a fourth would have made it void. A fourth came all the same, from another program |
-| **Whole runs, first set** | 639, 1,177 and 1,135 seconds with ours and 1,649, 2,252 and 1,969 with theirs |
 | **All six boxes, one run each** | 5,317 seconds with ours and 10,245 with theirs. The first box counts with the void pair 1 of the first set, and a game ran during that pair and some of the other runs, so we draw nothing from these times. All runs here had slow processor cores only. At the steady rate four of the five other boxes gave .44 to .47, and **one, on ag896, gave .54, above our limit of one half;** a game ran beside 67% of our run there and none of theirs. The accuracy table uses the outputs of these runs and not their times |
 | **Streams** | One, our default. **Our commands for real scans use three, and that was timed only once:** 671 seconds on the same small box, on slow cores only, where one stream took 997 and 1,009 (the second in the void pair 1 of the first set). That is no faster than our quicker runs with one stream and some fast cores (610, 615 and 639 seconds). It held about 17,000 MiB of the card. **Which to use:** `--streams 3` on a card with 24 GB, `--streams 1` where card memory is short. The output was the same bytes in all our tests |
 | **Card memory** | 6,415 MiB with ours and 15,377 with theirs: the highest sample of the whole card less the level before the run, over the second set. **This does not show that theirs needs more.** Another program came onto the card during each of their three runs and during none of ours, and their highest samples in pairs 1 and 3, the 15,377 among them, fell within such a visit. In the repeat of pair 1 of the first set, where the watcher saw no visit, it was 6,031 with ours and 12,528 with theirs. In the first set, before any repeat, the highest single samples of ours were 17,474, 17,188 and 16,493. Each was one sample of a card log that takes one every 2 seconds, and they look like short visits of other programs. With three streams ours stayed near 17,000 for almost the whole run, 17,050 at most; that is more than theirs took in the run without a visit |
@@ -142,8 +158,11 @@ The last timed run ended at 15:57:33. The watcher saw seven more programs betwee
 Against the first front page, of 22 December 2026 (commit f5ce0d57):
 
 - **Corrected:** the sentences on the largest run. They called the unread crops "nearly empty". The run used a partial copy of the scan, so those crops say nothing about the scroll.
-- **Added on the comparison:** the switch in vesuvius-ink3d that was off, the check with its own scorer, the weight of ag405 in the mean, what each program has and the other lacks, and results of others on the same points.
-- **Added on our program:** the written side on four scrolls, the scans that fit, the driver, the middle of a roll, the side taken by default, why two of our pages differ on one figure, and which number of streams to use.
+- **Added:** more on the comparison, and more limits of our program.
 - **Left out here,** because the front page, the text above or the [instructions](entry/README.md) say the same: the opening paragraphs, the three result bullets and "How to run it". The advice for several cards now stands only in the instructions.
 
 No speed or accuracy figure of ours was changed, and none was measured again.
+
+**Later:** the figures of vesuvius-ink3d with other settings, the heading "How the test rules changed" with its first paragraph (both changes stood on the front page before), the folder `speed-test`, and the last sentence of "What theirs has and ours has not". No sentence was taken out, and again nothing was measured.
+
+**Later still:** the links at the top, the box size, words on HerculeX. Two repetitions left the details: the whole runs of the first set, and how the rule for void pairs was loosened. Both stand under "Evidence".

@@ -51,4 +51,4 @@ The rules are those of the [prize page](https://scrollprize.org/prizes#3d-ink-de
 - **A scan of another resolution.** The organisers may also judge unreleased data and do not state its voxel size. The program refuses voxels over about 9.47 um, because its crop would then be larger than 2.5 mm.
 - **Another card or another machine.** How much the answers can move there: "Near ties" in [METHOD.md](METHOD.md).
 - **Other ways of storing a volume.** All 256 made-up patterns of left-out blocks gave the expected result, on local, uncompressed Zarr 2 with fill 0, blocks of 128 and keys with `/`. Other layouts, or stale files under other key names, can give wrong counts of missing blocks.
-- **Reading a volume over the network.** The program reads local folders only.
+- **Reading a volume over the network.** The program reads local folders only. `read_box.py`, beside it, copies a small box first.

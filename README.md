@@ -2,61 +2,61 @@
 
 By Vaughn DiMarco. MIT licence for our own code.
 
-**For people who have a scan of a scroll and no finished segmentation.** inkroute reads the raw CT in small crops, finds the sheets inside each crop by itself, and writes an ink score for every voxel. It needs no mesh and no centre line. When you have a surface later, `look.py` shows the scores on it. The model does not run again.
+**For people who have a scan of a scroll and no finished segmentation.** inkroute reads the raw CT in small crops, finds the sheets inside each crop by itself, and writes an ink score for every voxel. It needs no mesh and no centre line. With a surface, `look.py` shows the scores on it, without a new run.
 
-**The ink reader is [Reader V3](https://github.com/DomRusso2/reader-v3), by Domenico Russo.** We trained no network. The sheet finder, the choice of the written side, the filter and the runner are ours.
+**The ink reader is [Reader V3](https://github.com/DomRusso2/reader-v3), by Domenico Russo.** We trained no network. The sheet finder, the choice of the written side, the filter and the runner are ours. His newer Readers V4 and V5 are not supported.
 
-We ran it beside [vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), the closest public program, with the same reader on the same card (RTX 4090), on one scroll, PHerc0841. The times are for one small box, from start to exit, with one stream. The AUC (1 is perfect, .5 is chance) is for three sheets with public ink labels:
+**[HerculeX](https://github.com/adambetka2/HerculeX),** by Adam Betka, also starts from the raw scan and by default uses the same reader. It lays the sheets out and shows flat ink maps of whole scrolls; inkroute gives a score volume. We have not run it.
 
-| | inkroute | vesuvius-ink3d |
-|---|---:|---:|
-| Small box, run 1, slow processor cores only | 997 s | 1,732 s |
-| Small box, run 2, some fast cores | 615 s | 1,748 s |
-| Small box, run 3, some fast cores | 610 s | 1,654 s |
-| AUC, sheet w00 | .8690 | .8777 |
-| AUC, sheet ag896 | .8540 | .8715 |
-| AUC, sheet ag405 | .8373 | .7538 |
-| AUC, mean of the three | .8534 | .8343 |
+## What to expect
 
-- **Speed:** .29 to .47 of their time at the steady rate (without the start and the rim of the box), depending on processor cores. A single run on another box, on ag896, gave .54; a game ran beside part of our run there. Their experimental speed switch, `TANREAD_WIDE=1`, was off, as it is by default. The timed box is where our scores are weakest: AUC .7827 against .8333.
-- **Accuracy: level at best.** Ours is lower on two of three sheets. The higher mean rests on ag405. Their own scorer gives .8343 on the output we made with their program, as they publish.
-- **We changed our own test rules twice.** Before any timed run we took whole-run times out of the pass rule, which made it easier for us. Later we allowed up to three short visits of other programs to the card in a pair of runs. We had seen no score then, but we knew run times of the first set. Without that second change, none of the three pairs of runs in the table would count. An earlier set of runs, partly beside a computer game, is not in the table. [The test in full](SPEED.md)
+**With the same reader, inkroute read a box of 5.8 x 4.5 x 5.4 mm in 610 to 997 seconds and [vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), which works most like it, in 1,654 to 1,748; our accuracy is level at best, and on sheet ag896 our AUC is .0175 lower.**
+
+![Times and AUC of both programs](results.svg)
+
+- **Accuracy:** the mean AUC is .8534 against .8343 (1 is perfect, .5 is chance), but ours is lower on two of three sheets. The higher mean rests on the third, ag405. In the timed box our scores are weakest: .7827 against .8333.
+- **One scroll,** PHerc0841, on one RTX 4090, with one stream. We had used its labels before: this is no independent test, and it says nothing about another scroll. Our time depends on the processor cores.
+- **No letters.** No region has shown letters that can be read in a row.
+- **No whole region has been run.** The largest prize region would take 54 to 161 hours on one card ([calculated](entry/README.md#what-it-needs)).
+- **The test:** we changed our own rules twice, and both changes made it easier to pass. Without the second, made when we knew run times of an earlier set, none of the three pairs in the picture would count. That earlier set, partly beside a computer game, is not in the picture: ours took up to 1,177 seconds there, theirs up to 2,252. One run on another box (ag896) missed our limit of half their steady rate (.54). Theirs has a faster switch that was off; its author publishes .8380 and .8400 for other versions. [Rules](SPEED.md#how-the-test-rules-changed), [versions](SPEED.md#evidence), [every run](SPEED.md#every-run-and-how-to-repeat-the-test).
 
 ## Run it
 
-You need Linux, Python 3.12, an NVIDIA card (tested: one RTX 4090, 24 GB) and a driver for CUDA 13.0 or higher. The scan must be an OME-Zarr volume of 8 bits with voxels of about 7.5 to 9.47 um, in a local folder. In `entry/`:
+You need Linux, Python 3.12, an NVIDIA card (tested: one RTX 4090, 24 GB) and a driver for CUDA 13.0 or higher. Without a card, `--device cpu` reads the example in about 20 minutes on 4 cores, silent until the end. In `entry/`:
 
 ```
 python3.12 -m venv venv && . venv/bin/activate
 pip install --require-hashes --no-deps -r requirements.lock
 curl -L -o reader-v3.pth https://huggingface.co/domenicor046/reader-v3/resolve/aee1d64bced4eb35546348f3d276b9e2a0b99c46/reader-v3.pth
 python example.py example-8.640um.zarr          # a made-up volume, without ink
-python -m inkroute example-8.640um.zarr example-ink.zarr --weights reader-v3.pth
+python -m inkroute example-8.640um.zarr example-ink.zarr --weights reader-v3.pth   # checks the weights first
 ```
 
-**On a real scan:** [get_box.py](entry/README.md#get-one-small-box-of-a-real-scan) copies one small box of PHerc0841, 134 MB, and prints the command for it. That run took us about half a minute. Then, on your own scan and with your own segment:
+**A box of a public scan:** [read_box.py](entry/README.md#from-a-web-address-in-one-command) takes the scan's web address, copies the box, reads it, and marks what was read. **Your own scan:**
 
 ```
 python -m inkroute SCAN.zarr INK.zarr --weights reader-v3.pth --z0 Z0 --z1 Z1 --streams 3
+python was_read.py INK.zarr READ.zarr
+python places.py INK.zarr PLACES.csv --read READ.zarr
 python look.py INK.zarr SEGMENT.tifxyz OUT.tif
 ```
 
-[score_points.py](entry/README.md#check-our-accuracy-table) prints our AUC rows from your own runs. If card memory is short, use `--streams 1`. More: [instructions](entry/README.md), [if it stops](entry/README.md#if-it-stops), [method](entry/METHOD.md).
+`places.py` [lists where the strongest scores lie](entry/README.md#where-to-look-first). It is no proof of ink; how often it is right on a scroll is not tested.
+
+The scan must be an OME-Zarr volume of 8 bits in a local folder, with voxels of about 7.5 to 9.47 um. More: [instructions](entry/README.md), [if it stops](entry/README.md#if-it-stops), [method](entry/METHOD.md), [check our AUC](entry/README.md#check-our-accuracy-table).
 
 ## What it offers
 
-- **The written side, chosen from the fibres in one crop.** At points on traced sheets it faces the organisers' published scroll centre in 99.5% (PHerc0125), 98.3% (PHerc0813), 97.5% (PHerc0211, partly used to choose the rule) and 96.4% (PHerc0358). This is agreement and no proof, at 113 keV only, and in places chosen because sheets could be traced there, so easier than most. On PHerc0846B it agrees with a mesh on only 21%; which is right is not settled. vesuvius-ink3d also uses the fibres, in its own way, and keeps both sides where the sign is weak.
-- **Stop and go on.** On the same card the result had the same bytes. Shown on 880 crops of a real scan, all read, with an earlier filter; this version was tested on made-up volumes only. A run of 10,360 crops used a partial copy of a scan and tests stopping and going on, not reading.
+- **The written side, chosen from the fibres in one crop.** On four scrolls it faces the organisers' published scroll centre at 96.4% to 99.5% of the points. This is agreement and no proof, at 113 keV only, in places that are easier than most; one of the four helped to choose the rule. On PHerc0846B it agrees with a mesh on only 21%; which is right is not settled. Both other programs use the fibres too; vesuvius-ink3d keeps both sides where the sign is weak.
+- **Stop and go on.** On the same card the result had the same bytes, on 880 crops of a real scan with an earlier filter. This version was tested on made-up volumes only.
 - **One output volume in the shape of the scan,** also when several cards share the job (tested on one card).
 
 ## Limits
 
-- **No letters.** No region has shown letters that can be read in a row. No whole region has been run.
-- **The comparison is on one scroll, with labels we had used before.** This is no independent test, and it says nothing about speed or accuracy on another scroll.
 - **A supplied surface does better.** On one line of PHerc0306B, at the same false alarms, the same reader found 76.5% to 78.9% of the marked ink on a surface at its best settings, our route 58.4%.
 - **The sheet finder failed on PHerc0846A,** one of two check scrolls. We do not know why.
 - **Our filter loses ink on PHerc1447:** at 5% false alarms, 43.2% of the marked ink found with it, 45.6% without.
 - **The middle of a roll is fitted poorly,** by tests on made-up sheets. Where no written side is found, one is taken without a warning.
-- **0 is not "no ink".** It can also mean not read or set aside. vesuvius-ink3d tells "no answer" from "no ink", and it can read a scan from a web address; ours needs a local copy.
+- **0 is not "no ink".** It can also mean not read or set aside. `was_read.py` tells only "not read" apart. vesuvius-ink3d tells "no answer" from "no ink" by itself, and it reads a scan straight from a web address; ours needs a copy of the box.
 
 [All limits](SPEED.md#limits). Thanks to Domenico Russo, ViewsEngineer, DeepakEz and the Vesuvius Challenge team.

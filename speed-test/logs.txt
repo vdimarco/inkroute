@@ -1,0 +1,1192 @@
+==== warm-ours
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 107.6, "crops": 80, "read": 80, "blocks": 12, "seconds_a_crop_read": 1.345, "blocks_of_the_scan_read": 182, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.15, "on_the_card": 106.44, "adding_up": 0.6, "peak_mib": 3205}
+
+==== warm-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+VOLUME_DONE {"crops_this_run": 8, "skipped": 0, "predicted": 8, "waiting": 0, "seconds": 102, "out": "OUT/warm-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== t1-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 1005.1, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 1.256, "blocks_of_the_scan_read": 688, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.14, "on_the_card": 991.56, "adding_up": 11.79, "peak_mib": 3209}
+
+==== t1-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 262} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 473} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 699} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 898} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 1101} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1322} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1578} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1825} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 2078} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 2079, "out": "OUT/t1-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== t2-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 290} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 522} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 730} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 978} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 1232} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1477} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1732} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1987} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 2240} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 2240, "out": "OUT/t2-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== t2-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 1172.0, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 1.465, "blocks_of_the_scan_read": 692, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.18, "on_the_card": 1157.59, "adding_up": 13.82, "peak_mib": 3209}
+
+==== t3-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 1131.1, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 1.414, "blocks_of_the_scan_read": 691, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.2, "on_the_card": 1115.91, "adding_up": 13.0, "peak_mib": 3209}
+
+==== t3-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 251} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 451} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 659} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 861} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 1103} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1323} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1538} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1744} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1957} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1957, "out": "OUT/t3-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== 0_1-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 150, "waiting": 56, "sec": 246} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 150, "waiting": 104, "sec": 458} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 150, "waiting": 80, "sec": 660} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 150, "waiting": 104, "sec": 882} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 150, "waiting": 104, "sec": 1080} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 150, "waiting": 80, "sec": 1281} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 150, "waiting": 48, "sec": 1485} {"skipped": 0, "predicted": 140}
+VOLUME_DONE {"crops_this_run": 150, "skipped": 0, "predicted": 150, "waiting": 0, "seconds": 1595, "out": "OUT/0_1-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== 0_1-ours
+tower 44-37: crop 100, z 14168, read 100
+tower 44-37: crop 200, z 14344, read 200
+tower 44-37: crop 300, z 14432, read 300
+tower 44-37: crop 400, z 14608, read 400
+tower 44-37: crop 500, z 14696, read 500
+tower 44-37: crop 600, z 14872, read 600
+tower 44-37: crop 700, z 14960, read 700
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 922.3, "crops": 704, "read": 704, "blocks": 324, "seconds_a_crop_read": 1.31, "blocks_of_the_scan_read": 552, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.16, "on_the_card": 909.84, "adding_up": 10.62, "peak_mib": 3209}
+
+==== 0_2-ours
+tower 40-37: crop 100, z 14784, read 100
+tower 40-37: crop 200, z 14872, read 200
+tower 40-37: crop 300, z 15048, read 300
+tower 40-37: crop 400, z 15136, read 400
+tower 40-37: crop 500, z 15224, read 500
+tower 40-37: crop 600, z 15400, read 600
+tower 40-37: crop 700, z 15488, read 700
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 930.2, "crops": 720, "read": 720, "blocks": 336, "seconds_a_crop_read": 1.292, "blocks_of_the_scan_read": 604, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.21, "on_the_card": 917.51, "adding_up": 10.99, "peak_mib": 3205}
+
+==== 0_2-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 150, "waiting": 56, "sec": 228} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 150, "waiting": 104, "sec": 432} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 150, "waiting": 80, "sec": 641} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 150, "waiting": 104, "sec": 834} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 150, "waiting": 104, "sec": 1022} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 150, "waiting": 80, "sec": 1210} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 150, "waiting": 48, "sec": 1397} {"skipped": 0, "predicted": 140}
+VOLUME_DONE {"crops_this_run": 150, "skipped": 0, "predicted": 150, "waiting": 0, "seconds": 1498, "out": "OUT/0_2-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== 1_0-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 150, "waiting": 56, "sec": 225} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 150, "waiting": 104, "sec": 418} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 150, "waiting": 80, "sec": 615} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 150, "waiting": 104, "sec": 800} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 150, "waiting": 104, "sec": 996} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 150, "waiting": 80, "sec": 1176} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 150, "waiting": 48, "sec": 1364} {"skipped": 0, "predicted": 140}
+VOLUME_DONE {"crops_this_run": 150, "skipped": 0, "predicted": 150, "waiting": 0, "seconds": 1461, "out": "OUT/1_0-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== 1_0-ours
+tower 31-35: crop 100, z 14344, read 100
+tower 31-35: crop 200, z 14520, read 200
+tower 31-35: crop 300, z 14608, read 300
+tower 31-35: crop 400, z 14784, read 400
+tower 31-35: crop 500, z 14872, read 500
+tower 31-35: crop 600, z 15048, read 600
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 919.6, "crops": 640, "read": 640, "blocks": 288, "seconds_a_crop_read": 1.437, "blocks_of_the_scan_read": 614, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.18, "on_the_card": 906.64, "adding_up": 11.44, "peak_mib": 3164}
+
+==== 1_1-ours
+tower 34-43: crop 100, z 12848, read 100
+tower 34-43: crop 200, z 13024, read 200
+tower 34-43: crop 300, z 13112, read 300
+tower 34-43: crop 400, z 13288, read 400
+tower 34-43: crop 500, z 13376, read 500
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 823.4, "crops": 576, "read": 576, "blocks": 252, "seconds_a_crop_read": 1.429, "blocks_of_the_scan_read": 556, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.2, "on_the_card": 809.99, "adding_up": 10.46, "peak_mib": 3172}
+
+==== 1_1-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 150, "waiting": 56, "sec": 291} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 150, "waiting": 104, "sec": 532} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 150, "waiting": 80, "sec": 758} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 150, "waiting": 104, "sec": 980} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 150, "waiting": 104, "sec": 1205} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 150, "waiting": 80, "sec": 1403} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 150, "waiting": 48, "sec": 1601} {"skipped": 0, "predicted": 140}
+VOLUME_DONE {"crops_this_run": 150, "skipped": 0, "predicted": 150, "waiting": 0, "seconds": 1700, "out": "OUT/1_1-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== 2_0-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 227} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 104, "sec": 420} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 80, "sec": 618} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 104, "sec": 821} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 104, "sec": 1026} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 80, "sec": 1236} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 104, "sec": 1453} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1653} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1841} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1841, "out": "OUT/2_0-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== s1-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 811.9, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 1.015, "blocks_of_the_scan_read": 693, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.13, "on_the_card": 800.34, "adding_up": 10.43, "peak_mib": 3209}
+
+==== s1-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 227} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 409} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 590} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 797} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 1012} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1234} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1467} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1698} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1914} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1914, "out": "OUT/s1-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== s2-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 262} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 442} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 620} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 797} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 976} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1154} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1337} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1529} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1740} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1740, "out": "OUT/s2-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== s2-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 611.8, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 0.765, "blocks_of_the_scan_read": 686, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.13, "on_the_card": 601.22, "adding_up": 7.51, "peak_mib": 3209}
+
+==== s3-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 607.2, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 0.759, "blocks_of_the_scan_read": 692, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.13, "on_the_card": 599.03, "adding_up": 7.78, "peak_mib": 3209}
+
+==== s3-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 211} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 387} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 564} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 741} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 921} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1099} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1285} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1464} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1646} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1646, "out": "OUT/s3-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== u1-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 993.5, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 1.242, "blocks_of_the_scan_read": 692, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.14, "on_the_card": 981.09, "adding_up": 11.91, "peak_mib": 3209}
+
+==== u1-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 221} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 403} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 587} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 771} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 961} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1146} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1344} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1530} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1721} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1721, "out": "OUT/u1-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== r1-ours
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 636.6, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 0.796, "blocks_of_the_scan_read": 691, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.12, "on_the_card": 628.16, "adding_up": 8.03, "peak_mib": 3209}
+
+==== r1-theirs
+selftest ok 990 crops
+Using dimensionality (2D) from ConfigManager
+Using 2D convolutions (nn.Conv2d)
+Using 2D normalization (nn.InstanceNorm2d)
+--- Partial autoconfiguration: using provided features_per_stage ---
+Using provided features_per_stage: [32, 64, 128, 256, 320, 320]
+Detected 6 stages from features_per_stage
+Patch size adjusted from (384, 384) to (384, 384) to ensure divisibility by pooling factors [64 64]
+Using provided n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+Task 'ink' configured with shared decoder + head (1 channels)
+NetworkFromConfig initialized with final configuration:
+  model_name: ink_det
+  basic_encoder_block: BasicBlockD
+  basic_decoder_block: ConvBlock
+  bottleneck_block: BasicBlockD
+  features_per_stage: [32, 64, 128, 256, 320, 320]
+  num_stages: 6
+  n_blocks_per_stage: [1, 3, 4, 6, 6, 6]
+  n_conv_per_stage_decoder: [1, 1, 1, 1, 1]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]]
+  pool_op_kernel_sizes: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  conv_op: Conv2d
+  conv_bias: True
+  norm_op: InstanceNorm2d
+  norm_op_kwargs: {'affine': True, 'eps': 1e-05}
+  dropout_op: None
+  dropout_op_kwargs: None
+  nonlin: LeakyReLU
+  nonlin_kwargs: {'inplace': True, 'negative_slope': 0.01}
+  strides: [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]]
+  return_skips: True
+  do_stem: True
+  stem_channels: 32
+  bottleneck_channels: None
+  stochastic_depth_p: 0.0
+  squeeze_excitation: False
+  squeeze_excitation_reduction_ratio: 0.0625
+  squeeze_excitation_type: channel
+  squeeze_excitation_add_maxpool: False
+  pool_type: conv
+  upsample_mode: transpconv
+  op_dims: 2
+  patch_size: (384, 384)
+  batch_size: 10
+  in_channels: 32
+  autoconfigure: True
+  targets: {'ink': {'activation': 'none', 'out_channels': 1, 'z_projection_mode': 'none'}}
+  target_z_projection: {}
+  separate_decoders: False
+  num_pool_per_axis: [6, 6]
+  must_be_divisible_by: [64 64]
+  guide_backbone: None
+  guide_backbone_config_path: None
+  guide_freeze: True
+  guide_patch_grid: None
+  guide_stage_keys: None
+  guide_skip_concat_projector_channels: None
+  guide_feature_gate_alpha: None
+  guide_tokenbook_tokens: None
+  guide_tokenbook_prototype_weighting: mean
+  guide_tokenbook_weight_mlp_hidden: None
+  guide_compile_policy: off
+  guide_fusion_stage: None
+{"crops": 20, "of": 180, "waiting": 56, "sec": 212} {"skipped": 0, "predicted": 20}
+{"crops": 40, "of": 180, "waiting": 114, "sec": 386} {"skipped": 0, "predicted": 40}
+{"crops": 60, "of": 180, "waiting": 120, "sec": 566} {"skipped": 0, "predicted": 60}
+{"crops": 80, "of": 180, "waiting": 124, "sec": 746} {"skipped": 0, "predicted": 80}
+{"crops": 100, "of": 180, "waiting": 124, "sec": 925} {"skipped": 0, "predicted": 100}
+{"crops": 120, "of": 180, "waiting": 120, "sec": 1102} {"skipped": 0, "predicted": 120}
+{"crops": 140, "of": 180, "waiting": 118, "sec": 1284} {"skipped": 0, "predicted": 140}
+{"crops": 160, "of": 180, "waiting": 80, "sec": 1461} {"skipped": 0, "predicted": 160}
+{"crops": 180, "of": 180, "waiting": 0, "sec": 1642} {"skipped": 0, "predicted": 180}
+VOLUME_DONE {"crops_this_run": 180, "skipped": 0, "predicted": 180, "waiting": 0, "seconds": 1642, "out": "OUT/r1-theirs.zarr", "settings": {"P": 256, "spacing": 12.0, "off": -1.0, "crop": 256, "stride": 128, "min_fill": 0.02, "ckpt": "reader-v3.pth", "TANREAD_QFIT": "1", "TANREAD_HSIG": "96", "TANREAD_SIDE": "fibre", "TANREAD_SIDE_MINT": "1", "TANREAD_FAST": "1", "TANREAD_CENTER": "0.5", "TANREAD_SPACING": "12", "TANREAD_TRISPLAT": "1", "TANREAD_FRAME": "map", "TANREAD_PATCHQ": "2", "TANREAD_TRACK": "lin", "TANREAD_TMAX": "16", "TANREAD_PATCH": "256", "weights_sha256": ["ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"], "TANREAD_WIDE": null, "TANREAD_TOL": null, "TANREAD_RSTEP": null, "TANREAD_LINSIG": null, "device_type": "cuda"}}
+
+==== 2_0-ours
+tower 35-43: crop 100, z 13904, read 100
+tower 35-43: crop 200, z 14080, read 200
+tower 35-43: crop 300, z 14168, read 300
+tower 35-43: crop 400, z 14344, read 400
+tower 35-43: crop 500, z 14432, read 500
+DONE {"part": "1/1", "streams": 1, "went_on": false, "seconds": 692.0, "crops": 567, "read": 567, "blocks": 245, "seconds_a_crop_read": 1.22, "blocks_of_the_scan_read": 621, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.14, "on_the_card": 683.69, "adding_up": 7.79, "peak_mib": 3184}
+
+==== extra-streams3
+tower 44-38: crop 100, z 13728, read 100
+tower 44-38: crop 200, z 13816, read 200
+tower 44-38: crop 300, z 13904, read 300
+tower 44-38: crop 400, z 13992, read 400
+tower 44-38: crop 500, z 14168, read 500
+tower 44-38: crop 600, z 14256, read 600
+tower 44-38: crop 700, z 14344, read 700
+tower 44-38: crop 800, z 14432, read 800
+DONE {"part": "1/1", "streams": 3, "went_on": false, "seconds": 667.2, "crops": 800, "read": 800, "blocks": 384, "seconds_a_crop_read": 0.834, "blocks_of_the_scan_read": 699, "blocks_taken_as_empty": 0, "waiting_for_the_scan": 0.16, "on_the_card": 655.12, "adding_up": 11.53, "peak_mib": 6403}
+
+==== the scorer of vesuvius-ink3d, on its own output
+selftest ok
+0_0 10792 {'max4': 0.831897, 'max2': 0.827468, 'mean3': 0.832522, 'valid2': 0.828765, 'valid3': 0.833308, 'point': 0.82166}
+0_1 10117 {'max4': 0.907722, 'max2': 0.905309, 'mean3': 0.905968, 'valid2': 0.903714, 'valid3': 0.905948, 'point': 0.898314}
+0_2 9996 {'max4': 0.859008, 'max2': 0.888428, 'mean3': 0.904078, 'valid2': 0.906156, 'valid3': 0.904757, 'point': 0.905617}
+1_0 9419 {'max4': 0.817771, 'max2': 0.817003, 'mean3': 0.818359, 'valid2': 0.816768, 'valid3': 0.818374, 'point': 0.811995}
+1_1 9331 {'max4': 0.9392, 'max2': 0.943751, 'mean3': 0.946122, 'valid2': 0.946884, 'valid3': 0.946425, 'point': 0.945319}
+2_0 10558 {'max4': 0.749088, 'max2': 0.752015, 'mean3': 0.753857, 'valid2': 0.753403, 'valid3': 0.753761, 'point': 0.751352}
+20260220213127-w00 30905 {'max4': 0.8609738945960999, 'max2': 0.8704561591148376, 'mean3': 0.8772932887077332, 'valid2': 0.8769263029098511, 'valid3': 0.87770015001297, 'point': 0.8737737536430359}
+20260220214732-auto_grown_20260220144552896 18750 {'max4': 0.8665095567703247, 'max2': 0.8701622486114502, 'mean3': 0.8713738322257996, 'valid2': 0.8714299201965332, 'valid3': 0.8714814782142639, 'point': 0.8688448071479797}
+20260221022814-auto_grown_20260220174252405 10558 {'max4': 0.7490881085395813, 'max2': 0.7520145177841187, 'mean3': 0.7538565993309021, 'valid2': 0.753402829170227, 'valid3': 0.7537611722946167, 'point': 0.7513524293899536}
+Macro AUC {'max4': 0.825523853302002, 'max2': 0.8308776418368021, 'mean3': 0.8341745734214783, 'valid2': 0.8339196840922037, 'valid3': 0.8343142668406168, 'point': 0.8313236633936564}
