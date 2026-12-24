@@ -232,13 +232,13 @@ From 16 December 2026 on we trained networks and small classifiers, to find a be
 | PHerc0846B | 20250804142305, 9.362 um | 4,224–5,120 | 3,200–3,840 | 2,304–4,224 | small networks and classifiers, some on a flattened sheet |
 | PHerc0814 | 20250804134230, 9.362 um | 3,456–3,968 | 2,944–3,968 | 1,536–2,304 | small networks and classifiers |
 | PHerc0814 | 20260309142202, 2.399 um | 13,312–16,384 | 9,216–12,288 | 14,336–16,896 | small networks |
-| PHerc0814, flattened sheet 46527 | 20260309142202, 2.399 um | 8,590–16,160 | 9,345–16,802 | 10,361–17,438 | small networks; box of the whole sheet |
-| PHerc0814, the same sheet | 20250804134230, 9.362 um | 2,409–4,380 | 2,037–3,980 | 1,554–3,310 | small networks; box of the whole sheet |
+| PHerc0814, flattened sheet 46527 | 20260309142202, 2.399 um | 11,552–15,825 | 9,289–14,308 | 13,965–17,240 | small networks; the part we trained on, with the layers read |
+| PHerc0814, the same sheet | 20250804134230, 9.362 um | 3,194–4,294 | 2,745–3,989 | 1,594–2,501 | small networks; the same part |
 | PHerc0841 | 20260319124803, 2.403 um | 4,608–7,680 | 12,288–15,360 | 14,848–16,896 | small networks |
 
 - **By our records, nothing was trained on the highest third of a judged volume.** PHerc1447 is the only judged volume we found among these. Its blocks end 1,606 voxels below that third. The box also holds 124 blocks between the two taught parts.
 - **What it changed here:** nothing. The comparison planned for PHerc1447 failed: the taught reader found 3.7 points less ink than Argus V3, another public reader (90% interval -7.4 to +0.1; +4 was needed), and 1.5 points less than plain Reader V3 (no interval was computed), at 5% false alarms. That test ended there, and the package keeps Reader V3 unchanged.
-- **The flattened sheet of PHerc0814:** we trained on a part of it. We do not have the z, y, x of that part, so the rows give the box of the whole sheet as an outer bound. The layers read reach a little beyond the sheet, about 45 voxels to each side on the finer scan and 11 on the coarser.
+- **The flattened sheet of PHerc0814:** we trained on a part of it. The two rows are the box of that part, worked out from our records and rounded outward. They include the layers read, which reach 37 or 38 voxels to each side of the sheet on the finer scan and about 10 on the coarser. Corrected on 24 December 2026: before, the rows gave the box of the whole sheet and called it an outer bound. It was not quite one. On the finer scan the trained part of the sheet begins 16 voxels (0.04 mm) before that box in y, and the layers read begin 52 voxels (0.12 mm) before it; the new row is rounded outward by 4 voxels more. On the coarser scan the sheet stays inside that box, and the layers read end 9 voxels (0.08 mm) after it in y.
 - **The labels of the other rows** are published ink labels or hand strokes by others. They, too, may have been made with a model's help.
 - Networks trained only on made-up data are left out.
 - This is what we found in our written records up to 23 December 2026, 15:30. Closed test folders, other machines and deleted files were not searched, and a run that left no record cannot be found, so there may be more.
