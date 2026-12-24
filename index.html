@@ -282,7 +282,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);ga
     <li><strong>The written side can be wrong.</strong> On PHerc0846B it agrees with a mesh on only 21%. Which is right is not settled. Where no written side is found, one is taken without a warning.</li>
     <li><strong>Ink is not shown to stay on one sheet.</strong> Our own test of this failed on PHerc0306B and PHerc1447.</li>
     <li><strong>On PHerc1447 the scores are not shown to follow letters</strong> rather than denser parts of the line. We checked this on an earlier sample with missing parts, not on the six boxes above.</li>
-    <li><strong>Empty parts of a scan upset the reader’s contrast.</strong> This is a known fault, not repaired.</li>
+    <li><strong>Zeros in and around a crop upset the reader’s contrast, even in a full crop.</strong> This is a known fault, not repaired.</li>
     <li><strong>Our filter loses ink on PHerc1447.</strong> At 5% false alarms, 43.2% of the marked ink was found with it and 45.6% without.</li>
     <li><strong>The middle of a roll is fitted poorly,</strong> by tests on made-up sheets.</li>
     <li><strong>It reads only from a local copy.</strong> For a small box of a public scan, <code>read_box.py</code> makes that copy first. vesuvius-ink3d can read a scan straight from a web address, and it tells “no answer” from “no ink” by itself.</li>
