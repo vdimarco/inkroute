@@ -64,4 +64,4 @@ We show no pictures of ink here; we can send them to the Vesuvius Challenge team
 
 No network trained by us is in this package. In development we trained some that are not used, four of these runs on a judged volume, PHerc1447, below its reserved third ([where](entry/TRAINING_DATA.md#4-networks-we-trained-that-are-not-in-this-package)). The prize reserves the highest third of each judged volume and forbids training there. We also ran detectors with fixed weights in the reserved thirds of PHerc0191 and PHerc0125, which the prize rules allow ([what ran there](entry/TRAINING_DATA.md#what-ran-in-the-reserved-thirds)). By our records nothing was trained there.
 
-By Vaughn DiMarco. MIT licence for our own code. [All limits](SPEED.md#limits). Thanks to Domenico Russo, ViewsEngineer (GitHub account yuichi916), DeepakEz and the Vesuvius Challenge team.
+By Vaughn DiMarco. MIT licence for our own code. [More limits](SPEED.md#limits). Thanks to Domenico Russo, ViewsEngineer (GitHub account yuichi916), DeepakEz and the Vesuvius Challenge team.
