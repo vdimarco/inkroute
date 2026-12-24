@@ -10,7 +10,7 @@ For scans without a finished segmentation: inkroute finds the sheets and writes 
 |PHerc0841, sheet ag896, one box|.54|.63|.8540 and .8715 (whole sheet)|
 |PHerc1447, four of six small boxes|.36 to .46|.44 to .54|.8497 and .8472 (all six)|
 
-Two boxes, disturbed twice, have no time. We [eased our rules twice](SPEED.md#how-the-test-rules-changed): we dropped whole-run times and later, knowing earlier run times, allowed short disturbances. Without the second, none of the three pairs would count.
+Our times in this table and all accuracy figures of inkroute on this page are of the program before its last repairs; the speed test was not repeated ([more](SPEED.md#limits)). Two boxes, disturbed twice, have no time. We [eased our rules twice](SPEED.md#how-the-test-rules-changed): we dropped whole-run times and later, knowing earlier run times, allowed short disturbances. Without the second, none of the three pairs would count.
 
 **It is not shown to be more accurate.** Mean AUC of three sheets of PHerc0841, over 3 voxels to each side:
 
