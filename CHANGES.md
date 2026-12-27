@@ -39,3 +39,27 @@ No speed or accuracy figure of ours was changed, and none was measured again.
 **Corrected on 24 December 2026, on other pages:** [TRAINING_DATA.md](entry/TRAINING_DATA.md), section 4, called the box of a whole flattened sheet of PHerc0814 an outer bound of the part we trained on. It was not quite one: on the finer scan the trained part of the sheet begins 16 voxels (0.04 mm) before that box in y, and the layers read 52 (0.12 mm); on the coarser scan the layers read end 9 (0.08 mm) after it. The page now gives the box of the part itself, and [CHECKLIST.md](entry/CHECKLIST.md) no longer names it as missing. The [instructions](entry/README.md) named one case in which a full disk is not shown; there is a second, a stop with Ctrl-C before the layer being written is complete. No figure of `SPEED.md` changes, and the program is the same.
 
 **Corrected on 24 December 2026, later:** these pages named PHerc1447 as the only judged volume on which we trained networks in development. On 24 December we trained small networks on a second one, PHerc0211, too, below its reserved third. None of them is in this package, and no figure changes. [TRAINING_DATA.md](entry/TRAINING_DATA.md), section 4, gives the box.
+
+**Corrected on 27 December 2026, in SPEED.md and on other pages.** Our advice after a stop could lead to wrong scores and still end with `DONE`. These points can save you from that:
+
+- **Running the same command again** is right only if nothing was wrong with the scan or the output folder. Otherwise finished layers keep what the faulty state gave them. The [instructions](entry/README.md), "If it stops", now begin with one rule for this. **If you ran it again after mending something, read that scan again in a new output folder.**
+- **A copy of a box only:** after `STOP: --inside: no crop of 264 voxels a side ...`, copy the blocks of the larger range before you run it; without `--inside` also those up to 263 voxels around it. What was not copied is read as empty. This holds for the prize volumes too.
+- **`get_box.py` and `read_box.py`:** one folder for each box. In a shared folder a box that is not complete can be read as if it were.
+- **A block that is not stored:** the message names only the first. Compare every file of the copy with the source by name, size and hash, and fetch what is missing or differs, before you set `fill_value` to 0; after that a lost block counts as empty without a word. Empty places inside the stored blocks must be 0 too; set them by their place, not by their value. Then begin again in a new output folder. In the six prize volumes whose description we have checked the fill value is 0, and they do not give this message.
+- **`score_points.py`, `places.py` and `look.py`** need a run that has finished at least its first layer of blocks. Before that only a NOTE warns you: `score_points.py` counts points that were not read as 0, and `places.py` ranks the blocks written so far. **Before `places.py`, finish the whole run:** later, too, it leaves out what is not finished, and its NOTE can name too few blocks or be missing.
+- **`look.py`** takes 2 to the level as the factor of a level. For a scan spaced otherwise give `--factor`; the page had said that the size comes from `run.json`.
+
+The rest, in the [instructions](entry/README.md) unless another page is named:
+
+- **Card memory:** with three streams the run adds about 17,000 MiB, about 21,900 MiB in all. The instructions and SPEED.md had called 17,000 the total.
+- **What 0 means:** where the mask of `was_read.py` says 2, a score of 0 can also mean that nothing was answered at that place, for example because the fit found no valid layer there. Too little crop weight also gives 0 at the lower edges of a volume, and where crops that were not read adjoin on more than one side.
+- **`places.py`** gives a list only when some score that counts is above 0. Its `--read` must be given the mask of the same run.
+- **A volume without papyrus** still gets scores and ends with `DONE`.
+- **`read_box.py`:** after a stop while it writes the mask, `...-read.zarr` must be deleted before the next start. `STOPPED` does not say so.
+- **`was_read.py`:** the scan must stay unchanged until it has ended, because a changed scan can still be stamped `CHECKED`.
+- **`look.py`** does not notice when it is given a scan in place of the scores, and it draws across a jump in a segment.
+- **The written side** is always taken by default in a crop that holds only sheets lying across the z axis, or nearly (also in METHOD.md and SPEED.md).
+- **[TRAINING_DATA.md](entry/TRAINING_DATA.md):** the six PHerc0343P rows were looked up in the published headers only, with no scan data and no labels. The page had said that we keep the other scroll listed by name only closed too; in other work we opened the label pictures of all six of its segments and used scan data or labels of four. The PHerc0211 labels are a machine-made winning First Letters map cut at 0.5. Eight segments of PHerc0139 are counted in two forms, not four; the totals stay.
+- **SPEED.md** gives the right dates on which we read the pages of other programs. In the ink count on PHerc0841 it had called three tiles "not compared before". That said too much: we had seen their AUC, our own count there and a rough estimate of the other for the three together. The upper ends of two ranges in that count were rounded twice; they are +15.5 and +9.5, not +15.6 and +9.6.
+
+No measured result changes, and the program is the same.

@@ -9,7 +9,7 @@
 **We rely on the organisers naming Reader V3 as allowed.** We cannot check its training ourselves, and it cannot be repeated from this package.
 
 Its [training configuration](https://github.com/DomRusso2/reader-v3/blob/4a9f1c633d2f30d9b522922ec1cb52c082013183/train_config.json) has **99 rows**. They carry **95 configuration keys**, and they come to **91 pairs of scroll and public segment**. The counts differ for two reasons:
-- Four PHerc0139 segments appear in two forms.
+- Eight PHerc0139 segments appear in two forms.
 - The configuration's own names do not always match the public ones. Its `pherc0139-w028`, for example, is the public segment w044, and its `w043` and `20260112000000-w043_2026011217` are one segment.
 
 | Scroll | Rows | Configuration keys | Public segments | Volume of the surface |
@@ -28,7 +28,7 @@ Its [training configuration](https://github.com/DomRusso2/reader-v3/blob/4a9f1c6
 
 **What the boxes below are, and are not:**
 - **Each box is that of the whole segment** on the named volume, from the organisers' catalogue: native voxels, z, y and x, the catalogue's numbers rounded down. **It is not the part that was used.** The list does not say which parts carried labels or which patches were drawn. The catalogue ranges cannot establish the training footprint and may differ from the extents in individual surface headers.
-- **12 rows, on PHerc1667 and PHerc0343P, are listed by name only.** We keep both scrolls closed, so we did not look them up.
+- **12 rows, on PHerc1667 and PHerc0343P, are listed by name only.** For this table we did not look up the six on PHerc1667; in other work we opened the label pictures of all six, to look for blank places, and used scan data or labels of four of them (w013, w018, w028 and w029). For the six on PHerc0343P we read only the published headers of the meshes and volumes, no scan data and no labels.
 - **The volume of each row is inferred, not stated.** The list names its surfaces by paths on the author's machine. The match to a public segment and volume comes from other public records: the segment names, the catalogue and Reader V2's manifest.
 - **Three boxes are not consistent.** Two on PHerc0500P2 reach past the size of their volume. One on PHerc0009B fits in this record but not in another record of the same segment. They are given as the catalogue states them and marked.
 - **Six rows use labels made by another model,** one that this entry keeps out (named in [THIRD_PARTY.md](THIRD_PARTY.md)). Their labels come from a public archive of labels that model made.
@@ -228,7 +228,7 @@ From 16 December 2026 on we trained networks and small classifiers, to find a be
 | Scroll | Volume | z | y | x | What was trained |
 |---|---|---|---|---|---|
 | PHerc1447 (reserved from 16,198) | 20250521151220, 8.640 um | 10,880–14,592 | 2,176–4,096 | 2,048–5,632 | Reader V3, taught further on published ink labels of w058 and w060 by YoussefMoNader (possibly made with a model's help); four runs on 20 December. Further training on 24 December, a small new network, on the labels of w060 |
-| PHerc0211 (reserved from 12,944) | 20250821151803, 9.362 um | 8,064–8,960 | 3,840–4,096 | 2,688–3,584 | small networks, on 24 December; the labels are the output of a winning model of the First Letters prize |
+| PHerc0211 (reserved from 12,944) | 20250821151803, 9.362 um | 8,064–8,960 | 3,840–4,096 | 2,688–3,584 | small networks, on 24 December; the published labels were made by a machine; their own record calls them the winning First Letters map of this scroll, cut at 0.5 |
 | PHerc0306B | 20250521133212, 8.640 um | 7,168–11,904 | 1,920–5,888 | 2,688–6,400 | small networks and classifiers on ink labels of w074 (drawn with Reader V3 in view); Reader V3 taught further, and new networks, on Reader V3's own scores. Small networks again on 24 December |
 | PHerc0846B | 20250804142305, 9.362 um | 4,224–5,120 | 3,200–3,840 | 2,304–4,224 | small networks and classifiers, some on a flattened sheet |
 | PHerc0814 | 20250804134230, 9.362 um | 3,456–3,968 | 2,944–3,968 | 1,536–2,304 | small networks and classifiers |
