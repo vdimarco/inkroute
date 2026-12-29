@@ -63,3 +63,5 @@ The rest, in the [instructions](entry/README.md) unless another page is named:
 - **SPEED.md** gives the right dates on which we read the pages of other programs. In the ink count on PHerc0841 it had called three tiles "not compared before". That said too much: we had seen their AUC, our own count there and a rough estimate of the other for the three together. The upper ends of two ranges in that count were rounded twice; they are +15.5 and +9.5, not +15.6 and +9.6.
 
 No measured result changes, and the program is the same.
+
+**Corrected on 28 December 2026, in SPEED.md:** the page gave two AUC figures of RectoInk 16 on PHerc0841 as figures "on nearly the same points" as ours. That was wrong. [Its author's figures](https://github.com/ozisautonomoussystems/vesuvius-rectoink-16/blob/8f6dac97/submission_package/EVALUATION_REPORT.md) are for 60,200 points on two sheets; ours are for 60,213 points on three. Its .820 is the greatest within 28 um, about 3 voxels, not within 4. We have taken both figures out. No figure of ours changes, and the program is the same.
